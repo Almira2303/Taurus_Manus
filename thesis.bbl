@@ -1,0 +1,2859 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{1}
+  \datalist[entry]{anyt/global//global/global}
+    \entry{ijraset2024accurate}{misc}{}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.ijraset.com/research-paper/accurate-gym-exercise-form-detection-using-mediapipe}}
+      \field{title}{Accurate Gym Exercise Form Detection Using MediaPipe Pose}
+      \field{year}{2024}
+    \endentry
+    \entry{achermann2023velocity}{article}{}
+      \name{author}{4}{}{%
+        {{hash=2cd462419d95282ad0a25b3b26e481c5}{%
+           family={Achermann},
+           familyi={A\bibinitperiod},
+           given={Benedikt},
+           giveni={B\bibinitperiod}}}%
+        {{hash=beab60824527cdcfbf062e3adebf0a67}{%
+           family={Oberhofer},
+           familyi={O\bibinitperiod},
+           given={Katja},
+           giveni={K\bibinitperiod}}}%
+        {{hash=609e5c13f23f21d1841f235404130936}{%
+           family={Ferguson},
+           familyi={F\bibinitperiod},
+           given={Stephen\bibnamedelima J.},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=1eeb4a57b966545a4e1adbbd15db8dd6}{%
+           family={Lorenzetti},
+           familyi={L\bibinitperiod},
+           given={Silvio\bibnamedelima R.},
+           giveni={S\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{10622c662713fb9d1bb7ba2302d0a8f6}
+      \strng{fullhash}{83e00a592c30e29efe024f013e531892}
+      \strng{bibnamehash}{83e00a592c30e29efe024f013e531892}
+      \strng{authorbibnamehash}{83e00a592c30e29efe024f013e531892}
+      \strng{authornamehash}{10622c662713fb9d1bb7ba2302d0a8f6}
+      \strng{authorfullhash}{83e00a592c30e29efe024f013e531892}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sports}
+      \field{number}{7}
+      \field{title}{Velocity-Based Strength Training: The Validity and Personal Monitoring of Barbell Velocity with the Apple Watch}
+      \field{volume}{11}
+      \field{year}{2023}
+      \field{pages}{133}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/sports11070133
+      \endverb
+    \endentry
+    \entry{ieeexplore2023advancements}{misc}{}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://ieeexplore.ieee.org/document/10389979}}
+      \field{title}{Advancements in Pose Estimation for Human Movement Analysis}
+      \field{year}{2023}
+    \endentry
+    \entry{ieeexplore2024ai}{misc}{}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://ieeexplore.ieee.org/document/10486596}}
+      \field{title}{AI-Powered Form Correction: A Deep Learning-Based Approach for Exercise Form Analysis}
+      \field{year}{2024}
+    \endentry
+    \entry{springer2024biomech}{misc}{}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://link.springer.com/content/pdf/10.1007/978-981-97-1320-2_7}}
+      \field{title}{Biomechanical Analysis and Exercise Form Correction Using AI}
+      \field{year}{2024}
+    \endentry
+    \entry{cheng2021pose}{article}{}
+      \name{author}{4}{}{%
+        {{hash=8c10926b1fb7ed5664c4f7d4b39f46bf}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Hongyu},
+           giveni={H\bibinitperiod}}}%
+        {{hash=af9f7c73a3775f453b93fd3e906dd877}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Zhi},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=5c689f5303ffb71b39f1ed4cdaae6270}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Wei},
+           giveni={W\bibinitperiod}}}%
+        {{hash=8122a3d6a03a760d8623a0612f7dfe4d}{%
+           family={Tan},
+           familyi={T\bibinitperiod},
+           given={Yan},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{66c834fd80ed54c9b3ca6c8bd7476f82}
+      \strng{fullhash}{63c7cd5e14ad690cdaa934c4a0ee8df3}
+      \strng{bibnamehash}{63c7cd5e14ad690cdaa934c4a0ee8df3}
+      \strng{authorbibnamehash}{63c7cd5e14ad690cdaa934c4a0ee8df3}
+      \strng{authornamehash}{66c834fd80ed54c9b3ca6c8bd7476f82}
+      \strng{authorfullhash}{63c7cd5e14ad690cdaa934c4a0ee8df3}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sensors}
+      \field{number}{13}
+      \field{title}{Human Pose Estimation in Sports: A Review}
+      \field{volume}{21}
+      \field{year}{2021}
+      \field{pages}{4404}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/s21134404
+      \endverb
+    \endentry
+    \entry{springer2023cnn}{misc}{}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://link.springer.com/content/pdf/10.1007/s11554-023-01385-6.pdf}}
+      \field{title}{Convolutional Neural Networks for Human Activity Recognition: Applications in Exercise Form Analysis}
+      \field{year}{2023}
+    \endentry
+    \entry{escamilla2010biomechanical}{article}{}
+      \name{author}{5}{}{%
+        {{hash=f849b20b9bd3f4b2b65a1eca610b9efa}{%
+           family={Escamilla},
+           familyi={E\bibinitperiod},
+           given={Rafael\bibnamedelima F.},
+           giveni={R\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=87010287b0cc6ad1deca14c5a8eb9a51}{%
+           family={Fleisig},
+           familyi={F\bibinitperiod},
+           given={Glenn\bibnamedelima S.},
+           giveni={G\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=3ada0cb8280c42b720fab3a8ad8ddc8c}{%
+           family={Lowry},
+           familyi={L\bibinitperiod},
+           given={Thomas\bibnamedelima M.},
+           giveni={T\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=0c9506c9c7a1f4b567934b00ad514c8b}{%
+           family={Barrentine},
+           familyi={B\bibinitperiod},
+           given={Steven\bibnamedelima W.},
+           giveni={S\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=9731053d8f8e33af2e83e26bbd4d3f08}{%
+           family={Andrews},
+           familyi={A\bibinitperiod},
+           given={James\bibnamedelima R.},
+           giveni={J\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{182ebb37d2f0adcec3cf8fab57f2e2b1}
+      \strng{fullhash}{f794266e06c16e4a67ff4923934c06e0}
+      \strng{bibnamehash}{f794266e06c16e4a67ff4923934c06e0}
+      \strng{authorbibnamehash}{f794266e06c16e4a67ff4923934c06e0}
+      \strng{authornamehash}{182ebb37d2f0adcec3cf8fab57f2e2b1}
+      \strng{authorfullhash}{f794266e06c16e4a67ff4923934c06e0}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Medicine \& Science in Sports \& Exercise}
+      \field{number}{6}
+      \field{title}{A three-dimensional biomechanical analysis of the squat during varying stance widths}
+      \field{volume}{33}
+      \field{year}{2010}
+      \field{pages}{984\bibrangedash 998}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1097/00005768-200106000-00019
+      \endverb
+    \endentry
+    \entry{guler2018densepose}{inproceedings}{}
+      \name{author}{3}{}{%
+        {{hash=be526c8a11961210b755552d6bb05143}{%
+           family={Güler},
+           familyi={G\bibinitperiod},
+           given={R{ı}za\bibnamedelima Alp},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=6ff34c28edc9dbeffd3f6181c331596a}{%
+           family={Neverova},
+           familyi={N\bibinitperiod},
+           given={Natalia},
+           giveni={N\bibinitperiod}}}%
+        {{hash=c2ab5c413745093191463102e54727f3}{%
+           family={Kokkinos},
+           familyi={K\bibinitperiod},
+           given={Iasonas},
+           giveni={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{21e92ced889b40ace81b0e60e2975e41}
+      \strng{fullhash}{e8654a017a4759525910559f526084de}
+      \strng{bibnamehash}{e8654a017a4759525910559f526084de}
+      \strng{authorbibnamehash}{e8654a017a4759525910559f526084de}
+      \strng{authornamehash}{21e92ced889b40ace81b0e60e2975e41}
+      \strng{authorfullhash}{e8654a017a4759525910559f526084de}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{DensePose: Dense Human Pose Estimation In The Wild}
+      \field{year}{2018}
+      \field{pages}{7297\bibrangedash 7306}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/CVPR.2018.00762
+      \endverb
+    \endentry
+    \entry{gwinnutt2022effects}{article}{}
+      \name{author}{7}{}{%
+        {{hash=90677352c130c17a92b36386c97945c6}{%
+           family={Gwinnutt},
+           familyi={G\bibinitperiod},
+           given={Jodie\bibnamedelima M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=135744557bf09c8f7a4123e7dc9167e3}{%
+           family={Wieczorek},
+           familyi={W\bibinitperiod},
+           given={Magdalena},
+           giveni={M\bibinitperiod}}}%
+        {{hash=cc2fc4a70544fffbd8e378c897b06990}{%
+           family={Cavalli},
+           familyi={C\bibinitperiod},
+           given={Giacomo},
+           giveni={G\bibinitperiod}}}%
+        {{hash=a5d82d6a3a7b96635f0b955844514b74}{%
+           family={Balanescu},
+           familyi={B\bibinitperiod},
+           given={Alina},
+           giveni={A\bibinitperiod}}}%
+        {{hash=51dc9a75f705536f868c56772ca52253}{%
+           family={Bischoff-Ferrari},
+           familyi={B\bibinithyphendelim F\bibinitperiod},
+           given={Heike\bibnamedelima A.},
+           giveni={H\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=6403c848566a727792dfe3383e304d8d}{%
+           family={Boonen},
+           familyi={B\bibinitperiod},
+           given={Annelies},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b359ccd924819bfaa86832f4890a9e18}{%
+           family={Nikiphorou},
+           familyi={N\bibinitperiod},
+           given={Elena},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{873b9f847f10d2d77b335250cdddd0b1}
+      \strng{fullhash}{6f07f722ac939698de11a60be6a98a06}
+      \strng{bibnamehash}{6f07f722ac939698de11a60be6a98a06}
+      \strng{authorbibnamehash}{6f07f722ac939698de11a60be6a98a06}
+      \strng{authornamehash}{873b9f847f10d2d77b335250cdddd0b1}
+      \strng{authorfullhash}{6f07f722ac939698de11a60be6a98a06}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{RMD Open}
+      \field{number}{1}
+      \field{title}{Effects of physical exercise and body weight on disease-specific outcomes of people with rheumatic and musculoskeletal diseases (RMDs)}
+      \field{volume}{8}
+      \field{year}{2022}
+      \field{pages}{e001862}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1136/rmdopen-2021-001862
+      \endverb
+    \endentry
+    \entry{jocher2023yolov8}{article}{}
+      \name{author}{3}{}{%
+        {{hash=c5c5e5cd7f4f477f617289b32613deb0}{%
+           family={Jocher},
+           familyi={J\bibinitperiod},
+           given={Glenn},
+           giveni={G\bibinitperiod}}}%
+        {{hash=ec281637802454e8df4de72f3b1ee401}{%
+           family={Chaurasia},
+           familyi={C\bibinitperiod},
+           given={Ayush},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a51b228f91aabbda882b6f97f09e9077}{%
+           family={Qiu},
+           familyi={Q\bibinitperiod},
+           given={Ji},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{b71b7268164b9120e178882fafc98c9e}
+      \strng{fullhash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \strng{bibnamehash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \strng{authorbibnamehash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \strng{authornamehash}{b71b7268164b9120e178882fafc98c9e}
+      \strng{authorfullhash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{arXiv Preprint}
+      \field{title}{YOLOv8: Real-Time Object Detection and Segmentation}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.48550/arXiv.2302.10234
+      \endverb
+      \verb{eprint}
+      \verb 2302.10234
+      \endverb
+    \endentry
+    \entry{keller2015jump}{article}{}
+      \name{author}{4}{}{%
+        {{hash=a5d636ef9ee9c1c00e41043d28cab930}{%
+           family={Keller},
+           familyi={K\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod}}}%
+        {{hash=c0a9ca6bb24434fee9596f0a19e36d0b}{%
+           family={Lauber},
+           familyi={L\bibinitperiod},
+           given={Benedikt},
+           giveni={B\bibinitperiod}}}%
+        {{hash=f11e7348848510df001cbea78063d176}{%
+           family={Gottschalk},
+           familyi={G\bibinitperiod},
+           given={Matthias},
+           giveni={M\bibinitperiod}}}%
+        {{hash=17c1c1f133b120d45615fe1aa06ec6d7}{%
+           family={Taube},
+           familyi={T\bibinitperiod},
+           given={Wolfgang},
+           giveni={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{561c60e579486f781c70d22627303d8c}
+      \strng{fullhash}{3f4458ea7deb9319f410edeaa8322d67}
+      \strng{bibnamehash}{3f4458ea7deb9319f410edeaa8322d67}
+      \strng{authorbibnamehash}{3f4458ea7deb9319f410edeaa8322d67}
+      \strng{authornamehash}{561c60e579486f781c70d22627303d8c}
+      \strng{authorfullhash}{3f4458ea7deb9319f410edeaa8322d67}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Sports Sciences}
+      \field{number}{10}
+      \field{title}{Enhanced jump performance when providing augmented feedback compared to an external or internal focus of attention}
+      \field{volume}{33}
+      \field{year}{2015}
+      \field{pages}{1067\bibrangedash 1075}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1080/02640414.2014.986501
+      \endverb
+    \endentry
+    \entry{mooney2015analysis}{article}{}
+      \name{author}{6}{}{%
+        {{hash=ad70aa7f87f1dd8ffdaed04bc0053449}{%
+           family={Mooney},
+           familyi={M\bibinitperiod},
+           given={Ryan},
+           giveni={R\bibinitperiod}}}%
+        {{hash=91719d7ba25495597e55c320949c3fc6}{%
+           family={Corley},
+           familyi={C\bibinitperiod},
+           given={Genevieve},
+           giveni={G\bibinitperiod}}}%
+        {{hash=777b554fae4a0354679634b0d485d080}{%
+           family={Godfrey},
+           familyi={G\bibinitperiod},
+           given={Alan},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a711a6ca6b2f4498b7bca5903f903cbf}{%
+           family={Osborough},
+           familyi={O\bibinitperiod},
+           given={Conor},
+           giveni={C\bibinitperiod}}}%
+        {{hash=57d76f6ceaeefbfcdba6354c69800d46}{%
+           family={Newell},
+           familyi={N\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+        {{hash=6d272175ff186cb88f02336f35ac3e60}{%
+           family={Grant},
+           familyi={G\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{4ebe3ad0db3e449b79fe8f2670079d43}
+      \strng{fullhash}{6a5ad7396ce69db425b8b005bf585583}
+      \strng{bibnamehash}{6a5ad7396ce69db425b8b005bf585583}
+      \strng{authorbibnamehash}{6a5ad7396ce69db425b8b005bf585583}
+      \strng{authornamehash}{4ebe3ad0db3e449b79fe8f2670079d43}
+      \strng{authorfullhash}{6a5ad7396ce69db425b8b005bf585583}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Sports Physiology and Performance}
+      \field{number}{2}
+      \field{title}{Analysis of swimming performance: Can inertial sensors replace the stopwatch?}
+      \field{volume}{10}
+      \field{year}{2015}
+      \field{pages}{198\bibrangedash 205}
+      \range{pages}{8}
+    \endentry
+    \entry{nystoriak2018cardiovascular}{article}{}
+      \name{author}{2}{}{%
+        {{hash=87f8ad9ea482d978364c2a089f93cdc7}{%
+           family={Nystoriak},
+           familyi={N\bibinitperiod},
+           given={Matthew\bibnamedelima A.},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=93489d6810d069f12b3ab2dbc1591e69}{%
+           family={Bhatnagar},
+           familyi={B\bibinitperiod},
+           given={Aruni},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{772a564245140b993bc819b6b211b249}
+      \strng{fullhash}{772a564245140b993bc819b6b211b249}
+      \strng{bibnamehash}{772a564245140b993bc819b6b211b249}
+      \strng{authorbibnamehash}{772a564245140b993bc819b6b211b249}
+      \strng{authornamehash}{772a564245140b993bc819b6b211b249}
+      \strng{authorfullhash}{772a564245140b993bc819b6b211b249}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Frontiers in Cardiovascular Medicine}
+      \field{title}{Cardiovascular Effects and Benefits of Exercise}
+      \field{volume}{5}
+      \field{year}{2018}
+      \field{pages}{135}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3389/fcvm.2018.00135
+      \endverb
+    \endentry
+    \entry{pedersen2015exercise}{article}{}
+      \name{author}{2}{}{%
+        {{hash=e6d51bd843896f2a269b0fd2707f785e}{%
+           family={Pedersen},
+           familyi={P\bibinitperiod},
+           given={Bente\bibnamedelima K.},
+           giveni={B\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=f1fb568074a78a833437ff2fe614c40c}{%
+           family={Saltin},
+           familyi={S\bibinitperiod},
+           given={Bengt},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{bb249d5f78bfe2fcccdc129953a611aa}
+      \strng{fullhash}{bb249d5f78bfe2fcccdc129953a611aa}
+      \strng{bibnamehash}{bb249d5f78bfe2fcccdc129953a611aa}
+      \strng{authorbibnamehash}{bb249d5f78bfe2fcccdc129953a611aa}
+      \strng{authornamehash}{bb249d5f78bfe2fcccdc129953a611aa}
+      \strng{authorfullhash}{bb249d5f78bfe2fcccdc129953a611aa}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Scandinavian Journal of Medicine \& Science in Sports}
+      \field{number}{S3}
+      \field{title}{Exercise as medicine—evidence for prescribing exercise as therapy in 26 different chronic diseases}
+      \field{volume}{25}
+      \field{year}{2015}
+      \field{pages}{1\bibrangedash 72}
+      \range{pages}{72}
+      \verb{doi}
+      \verb 10.1111/sms.12581
+      \endverb
+    \endentry
+    \entry{rahmati2022deep}{article}{}
+      \name{author}{3}{}{%
+        {{hash=2d3362af990023d19d092dacb1cad452}{%
+           family={Rahmati},
+           familyi={R\bibinitperiod},
+           given={Mohammad},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d2f0a2cd28236992878a99779e4ef119}{%
+           family={Mahoor},
+           familyi={M\bibinitperiod},
+           given={Mohammad\bibnamedelima H.},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=58045a44adef2564a2775e755b0d4e6b}{%
+           family={Shakiba},
+           familyi={S\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{256635c5b13b3815794a3d8000dfd543}
+      \strng{fullhash}{32d0119742eaee9365a53058de26fb02}
+      \strng{bibnamehash}{32d0119742eaee9365a53058de26fb02}
+      \strng{authorbibnamehash}{32d0119742eaee9365a53058de26fb02}
+      \strng{authornamehash}{256635c5b13b3815794a3d8000dfd543}
+      \strng{authorfullhash}{32d0119742eaee9365a53058de26fb02}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Artificial Intelligence in Sports}
+      \field{number}{4}
+      \field{title}{Deep Learning for Human Motion Analysis in Sports and Rehabilitation: A Review}
+      \field{volume}{10}
+      \field{year}{2022}
+      \field{pages}{98\bibrangedash 117}
+      \range{pages}{20}
+    \endentry
+    \entry{rogers2024ai}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=0c6c130a4ae337ed74e037d29dbf34fa}{%
+           family={Rogers},
+           familyi={R\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{0c6c130a4ae337ed74e037d29dbf34fa}
+      \strng{fullhash}{0c6c130a4ae337ed74e037d29dbf34fa}
+      \strng{bibnamehash}{0c6c130a4ae337ed74e037d29dbf34fa}
+      \strng{authorbibnamehash}{0c6c130a4ae337ed74e037d29dbf34fa}
+      \strng{authornamehash}{0c6c130a4ae337ed74e037d29dbf34fa}
+      \strng{authorfullhash}{0c6c130a4ae337ed74e037d29dbf34fa}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.wired.com/story/prompt-ai-for-workouts-minimize-environmental-impact}}
+      \field{title}{I'm Out of Shape. Will an AI Trainer Improve My Fitness?}
+      \field{year}{2024}
+    \endentry
+    \entry{schuch2016exercise}{article}{}
+      \name{author}{6}{}{%
+        {{hash=bb85e74ae23a08e3a6bff4e7022e501f}{%
+           family={Schuch},
+           familyi={S\bibinitperiod},
+           given={Felipe\bibnamedelima B.},
+           giveni={F\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=55c1797417753dc84d4deb05acba1d65}{%
+           family={Vancampfort},
+           familyi={V\bibinitperiod},
+           given={Davy},
+           giveni={D\bibinitperiod}}}%
+        {{hash=61c25cb9f8439a196b103c1521c345fa}{%
+           family={Richards},
+           familyi={R\bibinitperiod},
+           given={Justin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=2931767d7635de720420c7434fb32b32}{%
+           family={Rosenbaum},
+           familyi={R\bibinitperiod},
+           given={Simon},
+           giveni={S\bibinitperiod}}}%
+        {{hash=0d4cff0638f1b291ac85584093128d59}{%
+           family={Ward},
+           familyi={W\bibinitperiod},
+           given={Philip\bibnamedelima B.},
+           giveni={P\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=27f77e716c7f1797acb8ac97d328fd85}{%
+           family={Stubbs},
+           familyi={S\bibinitperiod},
+           given={Brendon},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{7a1661d38ca1e8001b6930ba4f1af22c}
+      \strng{fullhash}{3f68c122b7d9e05023160038798a264c}
+      \strng{bibnamehash}{3f68c122b7d9e05023160038798a264c}
+      \strng{authorbibnamehash}{3f68c122b7d9e05023160038798a264c}
+      \strng{authornamehash}{7a1661d38ca1e8001b6930ba4f1af22c}
+      \strng{authorfullhash}{3f68c122b7d9e05023160038798a264c}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Psychiatric Research}
+      \field{title}{Exercise as a treatment for depression: A meta-analysis adjusting for publication bias}
+      \field{volume}{77}
+      \field{year}{2016}
+      \field{pages}{42\bibrangedash 51}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1016/j.jpsychires.2016.02.023
+      \endverb
+    \endentry
+    \entry{sherrington2017exercise}{article}{}
+      \name{author}{7}{}{%
+        {{hash=c3c247d9415bea26e1ea1e4ee86daa5e}{%
+           family={Sherrington},
+           familyi={S\bibinitperiod},
+           given={Cathie},
+           giveni={C\bibinitperiod}}}%
+        {{hash=5138233afa3cf98162944f57f799cf66}{%
+           family={Michaleff},
+           familyi={M\bibinitperiod},
+           given={Zoe\bibnamedelima A.},
+           giveni={Z\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=cadbd319715ebe961de34267c472efa1}{%
+           family={Fairhall},
+           familyi={F\bibinitperiod},
+           given={Nicola},
+           giveni={N\bibinitperiod}}}%
+        {{hash=6567a321b64f25ad1ac19e42fe76c03d}{%
+           family={Paul},
+           familyi={P\bibinitperiod},
+           given={S.\bibnamedelimi S.},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=087593d63f53a6095a18c1ea196d5712}{%
+           family={Tiedemann},
+           familyi={T\bibinitperiod},
+           given={Anne},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a871a7c5cfbe25fa33d9ca058be2ef38}{%
+           family={Whitney},
+           familyi={W\bibinitperiod},
+           given={Joanne},
+           giveni={J\bibinitperiod}}}%
+        {{hash=38026ba4ee6b102b47bf3ffb41325c8f}{%
+           family={al.},
+           familyi={a\bibinitperiod},
+           prefix={et},
+           prefixi={e\bibinitperiod}}}%
+      }
+      \strng{namehash}{04d7e321d82468f4351f3a011a706976}
+      \strng{fullhash}{4f493d686c38277e1794b15c04691417}
+      \strng{bibnamehash}{4f493d686c38277e1794b15c04691417}
+      \strng{authorbibnamehash}{4f493d686c38277e1794b15c04691417}
+      \strng{authornamehash}{04d7e321d82468f4351f3a011a706976}
+      \strng{authorfullhash}{4f493d686c38277e1794b15c04691417}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{British Journal of Sports Medicine}
+      \field{number}{24}
+      \field{title}{Exercise to prevent falls in older adults: an updated systematic review and meta-analysis}
+      \field{volume}{51}
+      \field{year}{2017}
+      \field{pages}{1750\bibrangedash 1758}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1136/bjsports-2016-096547
+      \endverb
+    \endentry
+    \entry{weakley2021effects}{article}{}
+      \name{author}{8}{}{%
+        {{hash=23bbd6b337c38e7bc007ca089e226b77}{%
+           family={Weakley},
+           familyi={W\bibinitperiod},
+           given={James},
+           giveni={J\bibinitperiod}}}%
+        {{hash=44fb047513561ac114ecf273c6c32269}{%
+           family={Till},
+           familyi={T\bibinitperiod},
+           given={Kevin},
+           giveni={K\bibinitperiod}}}%
+        {{hash=227ba76c1ece3bc5e8e96df81759c632}{%
+           family={Read},
+           familyi={R\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=912fcc0c480e8147bdfa3c0419409157}{%
+           family={Leduc},
+           familyi={L\bibinitperiod},
+           given={Chloe},
+           giveni={C\bibinitperiod}}}%
+        {{hash=2596d9be4738b69b12ec949626844123}{%
+           family={Phibbs},
+           familyi={P\bibinitperiod},
+           given={Philip},
+           giveni={P\bibinitperiod}}}%
+        {{hash=866a2161a04e5b93eaa4db9fad2d5ab1}{%
+           family={Darrall-Jones},
+           familyi={D\bibinithyphendelim J\bibinitperiod},
+           given={Joshua},
+           giveni={J\bibinitperiod}}}%
+        {{hash=77160b10a5ea5720a5b9f92d114c58fa}{%
+           family={Roe},
+           familyi={R\bibinitperiod},
+           given={Gregory},
+           giveni={G\bibinitperiod}}}%
+        {{hash=bc1422a3d557b26fc2d38f3d65906ee6}{%
+           family={Jones},
+           familyi={J\bibinitperiod},
+           given={Ben},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{0716ea18966dc5d7cf07a4f5f64f1e64}
+      \strng{fullhash}{8dccc276d410e9fe000216c1031ec486}
+      \strng{bibnamehash}{8dccc276d410e9fe000216c1031ec486}
+      \strng{authorbibnamehash}{8dccc276d410e9fe000216c1031ec486}
+      \strng{authornamehash}{0716ea18966dc5d7cf07a4f5f64f1e64}
+      \strng{authorfullhash}{8dccc276d410e9fe000216c1031ec486}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Strength and Conditioning Research}
+      \field{number}{5}
+      \field{title}{The effects of traditional, superset, and tri-set resistance training structures on perceived intensity and physiological responses}
+      \field{volume}{35}
+      \field{year}{2021}
+      \field{pages}{1251\bibrangedash 1260}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1519/JSC.0000000000003040
+      \endverb
+    \endentry
+    \entry{xiao2018simple}{inproceedings}{}
+      \name{author}{3}{}{%
+        {{hash=cffd355887e938e9121d9a52295539d9}{%
+           family={Xiao},
+           familyi={X\bibinitperiod},
+           given={Bin},
+           giveni={B\bibinitperiod}}}%
+        {{hash=2157efd9baa6a13ef46ed3d79a9bbede}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Haiping},
+           giveni={H\bibinitperiod}}}%
+        {{hash=3a3772ff910cd5647014fa1f8c9fb007}{%
+           family={Wei},
+           familyi={W\bibinitperiod},
+           given={Yichen},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{c0fcf3861563a1bd2eab0fe6da0fdd08}
+      \strng{fullhash}{3d73db23d98e7b6c88c773f95ecc2e44}
+      \strng{bibnamehash}{3d73db23d98e7b6c88c773f95ecc2e44}
+      \strng{authorbibnamehash}{3d73db23d98e7b6c88c773f95ecc2e44}
+      \strng{authornamehash}{c0fcf3861563a1bd2eab0fe6da0fdd08}
+      \strng{authorfullhash}{3d73db23d98e7b6c88c773f95ecc2e44}
+      \field{sortinit}{X}
+      \field{sortinithash}{1965c258adceecf23ce3d67b05113442}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the European Conference on Computer Vision (ECCV)}
+      \field{title}{Simple Baselines for Human Pose Estimation and Tracking}
+      \field{year}{2018}
+      \field{pages}{466\bibrangedash 481}
+      \range{pages}{16}
+    \endentry
+    \entry{ceur2023yolov8sports}{misc}{}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://ceur-ws.org/Vol-3499/paper9.pdf}}
+      \field{title}{YOLOv8: Real-Time Object Detection and Its Applications in Sports Analytics}
+      \field{year}{2023}
+    \endentry
+    \entry{zhang2021mediapipe}{article}{}
+      \name{author}{3}{}{%
+        {{hash=b96e05ed0e1b08189597f7c933749b97}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Zhi},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=78aff445821e97e052549a5d4a0c7a1a}{%
+           family={Su},
+           familyi={S\bibinitperiod},
+           given={Yifan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e8c0010ab32e4255b70bd8d9fefdf5cd}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Qiang},
+           giveni={Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{fd8d560e86f80f8cad99db9c958e70ca}
+      \strng{fullhash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \strng{bibnamehash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \strng{authorbibnamehash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \strng{authornamehash}{fd8d560e86f80f8cad99db9c958e70ca}
+      \strng{authorfullhash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Computer Vision Research}
+      \field{number}{2}
+      \field{title}{MediaPipe Pose for Motion Analysis: An Evaluation of Accuracy and Performance}
+      \field{volume}{14}
+      \field{year}{2021}
+      \field{pages}{157\bibrangedash 169}
+      \range{pages}{13}
+    \endentry
+    \entry{zhao2020recommended}{article}{}
+      \name{author}{4}{}{%
+        {{hash=bc725a306d1288d94a303872fb75ac6b}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Mengyao},
+           giveni={M\bibinitperiod}}}%
+        {{hash=866d13b0195b42ec00710d602f6aa6df}{%
+           family={Veeranki},
+           familyi={V\bibinitperiod},
+           given={Sreenivas\bibnamedelima P.},
+           giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=df463ac73443e71ac54fbdccc7e18eb5}{%
+           family={Magnussen},
+           familyi={M\bibinitperiod},
+           given={Costan\bibnamedelima G.},
+           giveni={C\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=6b2aea7103bf882e0a171b87ae013782}{%
+           family={Xi},
+           familyi={X\bibinitperiod},
+           given={Bo},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{e7026f6b675ef086257a1768e3e494f1}
+      \strng{fullhash}{4de2b34198f08bc2cf39f35c0706cfae}
+      \strng{bibnamehash}{4de2b34198f08bc2cf39f35c0706cfae}
+      \strng{authorbibnamehash}{4de2b34198f08bc2cf39f35c0706cfae}
+      \strng{authornamehash}{e7026f6b675ef086257a1768e3e494f1}
+      \strng{authorfullhash}{4de2b34198f08bc2cf39f35c0706cfae}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{BMJ}
+      \field{title}{Recommended physical activity and all-cause and cause-specific mortality in US adults: prospective cohort study}
+      \field{volume}{370}
+      \field{year}{2020}
+      \field{pages}{m2031}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1136/bmj.m2031
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+
+\refsection{2}
+  \datalist[entry]{anyt/global//global/global}
+    \entry{andriluka2014pose}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=179ff7227278bb542704b73acc3e138f}{%
+           family={Andriluka},
+           familyi={A\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d0bf922a0cf989718e4354e6a7d2fb15}{%
+           family={Pishchulin},
+           familyi={P\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=149bfa8766932e7060663fe305dbd45e}{%
+           family={Gehler},
+           familyi={G\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=973905c3dee4c2dbd8d57f0f0aa2b886}{%
+           family={Schiele},
+           familyi={S\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{17098e6666010911ec92efefc1cfba13}
+      \strng{fullhash}{0e518198e0d63405f874b33d81fd5d62}
+      \strng{bibnamehash}{0e518198e0d63405f874b33d81fd5d62}
+      \strng{authorbibnamehash}{0e518198e0d63405f874b33d81fd5d62}
+      \strng{authornamehash}{17098e6666010911ec92efefc1cfba13}
+      \strng{authorfullhash}{0e518198e0d63405f874b33d81fd5d62}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{2D Human Pose Estimation: New Benchmark and State of the Art Analysis}
+      \field{year}{2014}
+      \field{pages}{3686\bibrangedash 3693}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/CVPR.2014.471
+      \endverb
+    \endentry
+    \entry{banos2020exercise}{article}{}
+      \name{author}{4}{}{%
+        {{hash=f72ef262822022d6cea954dc1d79c562}{%
+           family={Banos},
+           familyi={B\bibinitperiod},
+           given={O.},
+           giveni={O\bibinitperiod}}}%
+        {{hash=fc28bfadefeb0cf014fd135a17439f6b}{%
+           family={Villalonga},
+           familyi={V\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=1084e45e7e35614f6e46d89bb6dc40a8}{%
+           family={Garcia},
+           familyi={G\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=9c3b08a26c2ba3ca982c1fbe7724dc15}{%
+           family={Garcia},
+           familyi={G\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{f3ab4a7dc8f3733caf8f772066b7b631}
+      \strng{fullhash}{21cf4572a994f15f438dd11cc1ba4265}
+      \strng{bibnamehash}{21cf4572a994f15f438dd11cc1ba4265}
+      \strng{authorbibnamehash}{21cf4572a994f15f438dd11cc1ba4265}
+      \strng{authornamehash}{f3ab4a7dc8f3733caf8f772066b7b631}
+      \strng{authorfullhash}{21cf4572a994f15f438dd11cc1ba4265}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sensors}
+      \field{number}{18}
+      \field{title}{Wearable-free exercise analysis using computer vision: pose-based metrics for fitness and rehabilitation}
+      \field{volume}{20}
+      \field{year}{2020}
+      \field{pages}{5280}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/s20185280
+      \endverb
+    \endentry
+    \entry{bazarevsky2020blazepose}{article}{}
+      \name{author}{5}{}{%
+        {{hash=dfb2aa3f22269786162c9a57cea77fe8}{%
+           family={Bazarevsky},
+           familyi={B\bibinitperiod},
+           given={Valentin},
+           giveni={V\bibinitperiod}}}%
+        {{hash=37772eda308fc43ed0997d30b5d826f6}{%
+           family={Kartynnik},
+           familyi={K\bibinitperiod},
+           given={Yury},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=1dd0e6dedc8fc6459e7f328d6a50f578}{%
+           family={Vakunov},
+           familyi={V\bibinitperiod},
+           given={Andrey},
+           giveni={A\bibinitperiod}}}%
+        {{hash=dd190b72501d0b20e875d7f1cb98f523}{%
+           family={Tkachenka},
+           familyi={T\bibinitperiod},
+           given={Alexey},
+           giveni={A\bibinitperiod}}}%
+        {{hash=bc9b23f96eed985127659775e2b92e3e}{%
+           family={Grundmann},
+           familyi={G\bibinitperiod},
+           given={Matthias},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{1bd15b089228fd239d9cd7e38d190e14}
+      \strng{fullhash}{7ea1f5c1eb743c8819c90026b2e22fc0}
+      \strng{bibnamehash}{7ea1f5c1eb743c8819c90026b2e22fc0}
+      \strng{authorbibnamehash}{7ea1f5c1eb743c8819c90026b2e22fc0}
+      \strng{authornamehash}{1bd15b089228fd239d9cd7e38d190e14}
+      \strng{authorfullhash}{7ea1f5c1eb743c8819c90026b2e22fc0}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:2006.10204}
+      \field{title}{BlazePose: On-device Real-time Body Pose Tracking}
+      \field{year}{2020}
+    \endentry
+    \entry{choudhary2023posture}{article}{}
+      \name{author}{3}{}{%
+        {{hash=db1238f3f7d69df0de5641ff32da06ac}{%
+           family={Choudhary},
+           familyi={C\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=0cb0f1c1aac47d796dd68fccde0e3775}{%
+           family={Gupta},
+           familyi={G\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=80a4ffac2818b0aa00acf1003f86371d}{%
+           family={Reddy},
+           familyi={R\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{f111107d7b4206af526881756e7ff7ba}
+      \strng{fullhash}{5ff068c3a3dbb3e46d9db1e4aa8622ec}
+      \strng{bibnamehash}{5ff068c3a3dbb3e46d9db1e4aa8622ec}
+      \strng{authorbibnamehash}{5ff068c3a3dbb3e46d9db1e4aa8622ec}
+      \strng{authornamehash}{f111107d7b4206af526881756e7ff7ba}
+      \strng{authorfullhash}{5ff068c3a3dbb3e46d9db1e4aa8622ec}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Medical Systems}
+      \field{number}{2}
+      \field{title}{Deep learning-based posture correction system for fitness assistance through skeletal joint analysis}
+      \field{volume}{47}
+      \field{year}{2023}
+      \field{pages}{59}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1007/s10916-023-01910-5
+      \endverb
+    \endentry
+    \entry{chowdhury2023realtime}{article}{}
+      \name{author}{3}{}{%
+        {{hash=e7c50a6250b24f43bf14aea936d66d44}{%
+           family={Chowdhury},
+           familyi={C\bibinitperiod},
+           given={Anik},
+           giveni={A\bibinitperiod}}}%
+        {{hash=0fa036cee161d8f0fe3810d3aef8dfa3}{%
+           family={Hossain},
+           familyi={H\bibinitperiod},
+           given={Md\bibnamedelima A.},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=e76b2be6f31bab4667451d0d657eebe2}{%
+           family={Rahman},
+           familyi={R\bibinitperiod},
+           given={Md\bibnamedelima S.},
+           giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \strng{namehash}{2528a02ea257b55d265bc5d74ba0fcb8}
+      \strng{fullhash}{b96e59008ffcce6ac296a7893cbb78cb}
+      \strng{bibnamehash}{b96e59008ffcce6ac296a7893cbb78cb}
+      \strng{authorbibnamehash}{b96e59008ffcce6ac296a7893cbb78cb}
+      \strng{authornamehash}{2528a02ea257b55d265bc5d74ba0fcb8}
+      \strng{authorfullhash}{b96e59008ffcce6ac296a7893cbb78cb}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Computer Vision and Signal Processing}
+      \field{title}{Real-Time Exercise Detection Using YOLOv8: A Comparative Study with Prior YOLO Versions}
+      \field{year}{2023}
+    \endentry
+    \entry{doshi2022squat}{article}{}
+      \name{author}{3}{}{%
+        {{hash=d3a6b51c8a8c112b193409bd225ed8f7}{%
+           family={Doshi},
+           familyi={D\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=bc9abbd956354f2690bbd958ce304fd4}{%
+           family={Patel},
+           familyi={P\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a662108e4098710ee8727851db5c5311}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{427a6e66d0db9beb79304565523718d4}
+      \strng{fullhash}{c67b0906bfb684526152ec71aa7532a9}
+      \strng{bibnamehash}{c67b0906bfb684526152ec71aa7532a9}
+      \strng{authorbibnamehash}{c67b0906bfb684526152ec71aa7532a9}
+      \strng{authornamehash}{427a6e66d0db9beb79304565523718d4}
+      \strng{authorfullhash}{c67b0906bfb684526152ec71aa7532a9}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Multimedia}
+      \field{number}{5}
+      \field{title}{Real-time squat assessment using pose estimation and rule-based scoring for home fitness applications}
+      \field{volume}{24}
+      \field{year}{2022}
+      \field{pages}{1234\bibrangedash 1243}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/TMM.2022.3145678
+      \endverb
+    \endentry
+    \entry{gwinnutt2022effects}{article}{}
+      \name{author}{7}{}{%
+        {{hash=90677352c130c17a92b36386c97945c6}{%
+           family={Gwinnutt},
+           familyi={G\bibinitperiod},
+           given={Jodie\bibnamedelima M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=135744557bf09c8f7a4123e7dc9167e3}{%
+           family={Wieczorek},
+           familyi={W\bibinitperiod},
+           given={Magdalena},
+           giveni={M\bibinitperiod}}}%
+        {{hash=cc2fc4a70544fffbd8e378c897b06990}{%
+           family={Cavalli},
+           familyi={C\bibinitperiod},
+           given={Giacomo},
+           giveni={G\bibinitperiod}}}%
+        {{hash=a5d82d6a3a7b96635f0b955844514b74}{%
+           family={Balanescu},
+           familyi={B\bibinitperiod},
+           given={Alina},
+           giveni={A\bibinitperiod}}}%
+        {{hash=51dc9a75f705536f868c56772ca52253}{%
+           family={Bischoff-Ferrari},
+           familyi={B\bibinithyphendelim F\bibinitperiod},
+           given={Heike\bibnamedelima A.},
+           giveni={H\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=6403c848566a727792dfe3383e304d8d}{%
+           family={Boonen},
+           familyi={B\bibinitperiod},
+           given={Annelies},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b359ccd924819bfaa86832f4890a9e18}{%
+           family={Nikiphorou},
+           familyi={N\bibinitperiod},
+           given={Elena},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{873b9f847f10d2d77b335250cdddd0b1}
+      \strng{fullhash}{6f07f722ac939698de11a60be6a98a06}
+      \strng{bibnamehash}{6f07f722ac939698de11a60be6a98a06}
+      \strng{authorbibnamehash}{6f07f722ac939698de11a60be6a98a06}
+      \strng{authornamehash}{873b9f847f10d2d77b335250cdddd0b1}
+      \strng{authorfullhash}{6f07f722ac939698de11a60be6a98a06}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{RMD Open}
+      \field{number}{1}
+      \field{title}{Effects of physical exercise and body weight on disease-specific outcomes of people with rheumatic and musculoskeletal diseases (RMDs)}
+      \field{volume}{8}
+      \field{year}{2022}
+      \field{pages}{e001862}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1136/rmdopen-2021-001862
+      \endverb
+    \endentry
+    \entry{jocher2023yolov8docs}{misc}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{3}{}{%
+        {{hash=0735a4f81dce7804b1b5442a81449fe6}{%
+           family={Jocher},
+           familyi={J\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=36ec97faa089402901443964b5d9d3a0}{%
+           family={Chaurasia},
+           familyi={C\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=9949a52511a76e0957a8dcd9bf827706}{%
+           family={Borovec},
+           familyi={B\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{988722af31219640c3fd30204f902571}
+      \strng{fullhash}{139cac3d5bdfec8e9d42b6e650db42ea}
+      \strng{bibnamehash}{139cac3d5bdfec8e9d42b6e650db42ea}
+      \strng{authorbibnamehash}{139cac3d5bdfec8e9d42b6e650db42ea}
+      \strng{authornamehash}{988722af31219640c3fd30204f902571}
+      \strng{authorfullhash}{139cac3d5bdfec8e9d42b6e650db42ea}
+      \field{extraname}{1}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Ultralytics}
+      \field{title}{YOLOv8: Documentation and Model Benchmarks}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://docs.ultralytics.com
+      \endverb
+      \verb{url}
+      \verb https://docs.ultralytics.com
+      \endverb
+    \endentry
+    \entry{jocher2023yolov8}{article}{}
+      \name{author}{3}{}{%
+        {{hash=c5c5e5cd7f4f477f617289b32613deb0}{%
+           family={Jocher},
+           familyi={J\bibinitperiod},
+           given={Glenn},
+           giveni={G\bibinitperiod}}}%
+        {{hash=ec281637802454e8df4de72f3b1ee401}{%
+           family={Chaurasia},
+           familyi={C\bibinitperiod},
+           given={Ayush},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a51b228f91aabbda882b6f97f09e9077}{%
+           family={Qiu},
+           familyi={Q\bibinitperiod},
+           given={Ji},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{b71b7268164b9120e178882fafc98c9e}
+      \strng{fullhash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \strng{bibnamehash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \strng{authorbibnamehash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \strng{authornamehash}{b71b7268164b9120e178882fafc98c9e}
+      \strng{authorfullhash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \field{extraname}{2}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{arXiv Preprint}
+      \field{title}{YOLOv8: Real-Time Object Detection and Segmentation}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.48550/arXiv.2302.10234
+      \endverb
+      \verb{eprint}
+      \verb 2302.10234
+      \endverb
+    \endentry
+    \entry{joo2023interactiveai}{inproceedings}{}
+      \name{author}{3}{}{%
+        {{hash=ec3cf8e6c16896c8d2965dbe5d7e12bb}{%
+           family={Joo},
+           familyi={J\bibinitperiod},
+           given={Hyun},
+           giveni={H\bibinitperiod}}}%
+        {{hash=d37f48fdfe26da1e88fe51d4b241e4ba}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Jaemin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=2bd691d56beb484aa235c8e5be836697}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Donghwan},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{c5a91b1a6e7aedacac8065bc4f2dddbb}
+      \strng{fullhash}{8fcf593557da649ffeb6546a4c94473e}
+      \strng{bibnamehash}{8fcf593557da649ffeb6546a4c94473e}
+      \strng{authorbibnamehash}{8fcf593557da649ffeb6546a4c94473e}
+      \strng{authornamehash}{c5a91b1a6e7aedacac8065bc4f2dddbb}
+      \strng{authorfullhash}{8fcf593557da649ffeb6546a4c94473e}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the ACM Conference on Interactive Applications in Sports}
+      \field{title}{An Interactive AI Trainer with Real-Time Pose Feedback for Functional Training}
+      \field{year}{2023}
+      \field{pages}{91\bibrangedash 100}
+      \range{pages}{10}
+    \endentry
+    \entry{kapuscinski2022poseyoga}{article}{}
+      \name{author}{3}{}{%
+        {{hash=4ee5d48f0f0fc175a3403f2623951aad}{%
+           family={Kapuscinski},
+           familyi={K\bibinitperiod},
+           given={Tomasz},
+           giveni={T\bibinitperiod}}}%
+        {{hash=5f06d1cd958f7e7f0859650dcd14d565}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Meng},
+           giveni={M\bibinitperiod}}}%
+        {{hash=567e4d86bd127f2a4933d46bb58788f7}{%
+           family={Alavi},
+           familyi={A\bibinitperiod},
+           given={Amir},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{9395f296467be59bfb72f8cb5b144505}
+      \strng{fullhash}{35b6e1030ef766bce7d4032546cc0161}
+      \strng{bibnamehash}{35b6e1030ef766bce7d4032546cc0161}
+      \strng{authorbibnamehash}{35b6e1030ef766bce7d4032546cc0161}
+      \strng{authornamehash}{9395f296467be59bfb72f8cb5b144505}
+      \strng{authorfullhash}{35b6e1030ef766bce7d4032546cc0161}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Ambient Intelligence and Humanized Computing}
+      \field{title}{Pose-Based Yoga Posture Evaluation Using MediaPipe and Deep Learning}
+      \field{year}{2022}
+    \endentry
+    \entry{kim2022enhancingfitness}{article}{}
+      \name{author}{3}{}{%
+        {{hash=69c67a7835bae411a48cf54967c18f39}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Donghyun},
+           giveni={D\bibinitperiod}}}%
+        {{hash=fbac9fbe6c83ecea47db598a7607e28c}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Seojin},
+           giveni={S\bibinitperiod}}}%
+        {{hash=854e5b73997ae02e654026dc09df8fa1}{%
+           family={Choi},
+           familyi={C\bibinitperiod},
+           given={Hyunwoo},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{6a19d2f9cfa31659b48d3d0cc2afd36c}
+      \strng{fullhash}{73278916d576c69518f25a804c86d39d}
+      \strng{bibnamehash}{73278916d576c69518f25a804c86d39d}
+      \strng{authorbibnamehash}{73278916d576c69518f25a804c86d39d}
+      \strng{authornamehash}{6a19d2f9cfa31659b48d3d0cc2afd36c}
+      \strng{authorfullhash}{73278916d576c69518f25a804c86d39d}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computer Vision and Smart Systems}
+      \field{number}{2}
+      \field{title}{Enhancing Fitness Applications with Pose Estimation: A Case Study Using MediaPipe}
+      \field{volume}{9}
+      \field{year}{2022}
+      \field{pages}{98\bibrangedash 109}
+      \range{pages}{12}
+    \endentry
+    \entry{kundu2023instanceaware}{inproceedings}{}
+      \name{author}{3}{}{%
+        {{hash=4fc6bc5f1b5776583dc480253a4bd127}{%
+           family={Kundu},
+           familyi={K\bibinitperiod},
+           given={Soumik},
+           giveni={S\bibinitperiod}}}%
+        {{hash=7880bb4675848ae9ceb298a87583f1fe}{%
+           family={Sen},
+           familyi={S\bibinitperiod},
+           given={Pratyush},
+           giveni={P\bibinitperiod}}}%
+        {{hash=1de47a83d218e0a42fd83cc46f4e7e35}{%
+           family={Das},
+           familyi={D\bibinitperiod},
+           given={Ritam},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{24f81b4242ad4822628ca06bc6bda77c}
+      \strng{fullhash}{66c8343749f67ca1c4ec1e5a3f7fee7a}
+      \strng{bibnamehash}{66c8343749f67ca1c4ec1e5a3f7fee7a}
+      \strng{authorbibnamehash}{66c8343749f67ca1c4ec1e5a3f7fee7a}
+      \strng{authornamehash}{24f81b4242ad4822628ca06bc6bda77c}
+      \strng{authorfullhash}{66c8343749f67ca1c4ec1e5a3f7fee7a}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE International Conference on Computer Vision Applications}
+      \field{title}{Instance-Aware Human Action Detection using YOLOv8}
+      \field{year}{2023}
+    \endentry
+    \entry{lee2020visualfeedback}{article}{}
+      \name{author}{3}{}{%
+        {{hash=29e88862b778e9be47ef2cfa03c89f43}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Yujin},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=eb7626043b807475b1319dd8f7fe1f39}{%
+           family={Park},
+           familyi={P\bibinitperiod},
+           given={Changmin},
+           giveni={C\bibinitperiod}}}%
+        {{hash=62c07a58bb0f19b82df21b308f82d685}{%
+           family={Han},
+           familyi={H\bibinitperiod},
+           given={Kyungsoo},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{bfa1ea5df880c4bd4578c0ed7f66a3d4}
+      \strng{fullhash}{bcc832283c797b371bcdaabd2aecc4dc}
+      \strng{bibnamehash}{bcc832283c797b371bcdaabd2aecc4dc}
+      \strng{authorbibnamehash}{bcc832283c797b371bcdaabd2aecc4dc}
+      \strng{authornamehash}{bfa1ea5df880c4bd4578c0ed7f66a3d4}
+      \strng{authorfullhash}{bcc832283c797b371bcdaabd2aecc4dc}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sensors}
+      \field{number}{22}
+      \field{title}{Visual and Auditory Feedback for Corrective Exercise Monitoring: A Comparative Study}
+      \field{volume}{20}
+      \field{year}{2020}
+      \field{pages}{6458}
+      \range{pages}{1}
+    \endentry
+    \entry{lugaresi2019mediapipe}{article}{}
+      \name{author}{5}{}{%
+        {{hash=ec152126f5b7712b4664db54b34b4645}{%
+           family={Lugaresi},
+           familyi={L\bibinitperiod},
+           given={Camillo},
+           giveni={C\bibinitperiod}}}%
+        {{hash=77fda363420ba6fda06734fdf39d42f2}{%
+           family={Tang},
+           familyi={T\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=dad25ea51a1836752055f4a2d7219aeb}{%
+           family={Nash},
+           familyi={N\bibinitperiod},
+           given={Hartwig},
+           giveni={H\bibinitperiod}}}%
+        {{hash=d1bfe94b1597bccc6478c59114384999}{%
+           family={McGuire},
+           familyi={M\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9198875e86ed02d2a3e38d9c92de1902}{%
+           family={Chang},
+           familyi={C\bibinitperiod},
+           given={Clifford\bibnamedelima L.},
+           giveni={C\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{61a5cc34be11c6018e3b2391e9ea2937}
+      \strng{fullhash}{3aa80e1d7a5c0731437b5c9f57fd8f9b}
+      \strng{bibnamehash}{3aa80e1d7a5c0731437b5c9f57fd8f9b}
+      \strng{authorbibnamehash}{3aa80e1d7a5c0731437b5c9f57fd8f9b}
+      \strng{authornamehash}{61a5cc34be11c6018e3b2391e9ea2937}
+      \strng{authorfullhash}{3aa80e1d7a5c0731437b5c9f57fd8f9b}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:1906.08172}
+      \field{title}{MediaPipe: A Framework for Building Perception Pipelines}
+      \field{year}{2019}
+    \endentry
+    \entry{mahajan2023posebased}{article}{}
+      \name{author}{2}{}{%
+        {{hash=b6697dd7a39d2433877a8bab6b469329}{%
+           family={Mahajan},
+           familyi={M\bibinitperiod},
+           given={Ananya},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d3f9525bb563346c2942eacd0f5a1bbb}{%
+           family={Sinha},
+           familyi={S\bibinitperiod},
+           given={Rohan},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{fe2aa54835b38f4a7723a81bad82894e}
+      \strng{fullhash}{fe2aa54835b38f4a7723a81bad82894e}
+      \strng{bibnamehash}{fe2aa54835b38f4a7723a81bad82894e}
+      \strng{authorbibnamehash}{fe2aa54835b38f4a7723a81bad82894e}
+      \strng{authornamehash}{fe2aa54835b38f4a7723a81bad82894e}
+      \strng{authorfullhash}{fe2aa54835b38f4a7723a81bad82894e}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Artificial Intelligence in Health}
+      \field{number}{3}
+      \field{title}{A Pose-Based Real-Time Exercise Correction System Using MediaPipe}
+      \field{volume}{11}
+      \field{year}{2023}
+      \field{pages}{245\bibrangedash 258}
+      \range{pages}{14}
+    \endentry
+    \entry{nguyen2022optimizing}{inproceedings}{}
+      \name{author}{2}{}{%
+        {{hash=2562019b0882c9f39f78373a64a571a0}{%
+           family={Nguyen},
+           familyi={N\bibinitperiod},
+           given={Tuan},
+           giveni={T\bibinitperiod}}}%
+        {{hash=53183b367ba916bd709a943e5b8fd447}{%
+           family={Patel},
+           familyi={P\bibinitperiod},
+           given={Ramesh},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{a1b9a596405ce92f151a778e7c6c2e8f}
+      \strng{fullhash}{a1b9a596405ce92f151a778e7c6c2e8f}
+      \strng{bibnamehash}{a1b9a596405ce92f151a778e7c6c2e8f}
+      \strng{authorbibnamehash}{a1b9a596405ce92f151a778e7c6c2e8f}
+      \strng{authornamehash}{a1b9a596405ce92f151a778e7c6c2e8f}
+      \strng{authorfullhash}{a1b9a596405ce92f151a778e7c6c2e8f}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the ACM Conference on Intelligent User Interfaces}
+      \field{title}{Optimizing Real-Time Exercise Feedback Systems with YOLO and MediaPipe}
+      \field{year}{2022}
+    \endentry
+    \entry{patel2023smartfitness}{article}{}
+      \name{author}{2}{}{%
+        {{hash=9e8f9daf5c3edd907e373e215591d503}{%
+           family={Patel},
+           familyi={P\bibinitperiod},
+           given={Rishi},
+           giveni={R\bibinitperiod}}}%
+        {{hash=acb1fe51591b1515c9fb1f5d57ef8c35}{%
+           family={Kulkarni},
+           familyi={K\bibinitperiod},
+           given={Meera},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{e83f932afdc630e187f090e030178899}
+      \strng{fullhash}{e83f932afdc630e187f090e030178899}
+      \strng{bibnamehash}{e83f932afdc630e187f090e030178899}
+      \strng{authorbibnamehash}{e83f932afdc630e187f090e030178899}
+      \strng{authornamehash}{e83f932afdc630e187f090e030178899}
+      \strng{authorfullhash}{e83f932afdc630e187f090e030178899}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Computer Applications}
+      \field{title}{Smart Fitness Monitoring Using MediaPipe Pose Detection}
+      \field{year}{2023}
+    \endentry
+    \entry{ramaswamy2023aiyogatrainer}{article}{}
+      \name{author}{2}{}{%
+        {{hash=99b1d3a1f7d6a9abf82a439281e80201}{%
+           family={Ramaswamy},
+           familyi={R\bibinitperiod},
+           given={Anil},
+           giveni={A\bibinitperiod}}}%
+        {{hash=1617294fc9ce0ecbf5705a315643a083}{%
+           family={Joshi},
+           familyi={J\bibinitperiod},
+           given={Meenakshi},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{1f36e60f6332b8f62e3afc5d905dd83a}
+      \strng{fullhash}{1f36e60f6332b8f62e3afc5d905dd83a}
+      \strng{bibnamehash}{1f36e60f6332b8f62e3afc5d905dd83a}
+      \strng{authorbibnamehash}{1f36e60f6332b8f62e3afc5d905dd83a}
+      \strng{authornamehash}{1f36e60f6332b8f62e3afc5d905dd83a}
+      \strng{authorfullhash}{1f36e60f6332b8f62e3afc5d905dd83a}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Intelligent Systems and Applications}
+      \field{number}{1}
+      \field{title}{AI Yoga Trainer: A Real-Time Posture Analysis System Using YOLO and OpenPose}
+      \field{volume}{15}
+      \field{year}{2023}
+      \field{pages}{34\bibrangedash 42}
+      \range{pages}{9}
+    \endentry
+    \entry{singh2023yolov8fitness}{article}{}
+      \name{author}{2}{}{%
+        {{hash=5f53293c10dc2f8e7636b922a1fe8465}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Aman},
+           giveni={A\bibinitperiod}}}%
+        {{hash=9512e16d13aa7856fa8fcf5cdd628121}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Vishal},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{4353820e503cdcc17065f849171529c5}
+      \strng{fullhash}{4353820e503cdcc17065f849171529c5}
+      \strng{bibnamehash}{4353820e503cdcc17065f849171529c5}
+      \strng{authorbibnamehash}{4353820e503cdcc17065f849171529c5}
+      \strng{authornamehash}{4353820e503cdcc17065f849171529c5}
+      \strng{authorfullhash}{4353820e503cdcc17065f849171529c5}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Artificial Intelligence in Health and Sports}
+      \field{number}{2}
+      \field{title}{Implementation of YOLOv8 in Fitness Applications for Exercise Detection}
+      \field{volume}{5}
+      \field{year}{2023}
+      \field{pages}{45\bibrangedash 53}
+      \range{pages}{9}
+    \endentry
+    \entry{singh2022latencyoptimization}{article}{}
+      \name{author}{2}{}{%
+        {{hash=f30425a3309173d29f9e1c5bf5ffb526}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Pooja},
+           giveni={P\bibinitperiod}}}%
+        {{hash=ba3df314a7f27aac4840bb4bc9d1aeea}{%
+           family={Patel},
+           familyi={P\bibinitperiod},
+           given={Ankur},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{0aa70f82d21eb938918ed036b4d81bb7}
+      \strng{fullhash}{0aa70f82d21eb938918ed036b4d81bb7}
+      \strng{bibnamehash}{0aa70f82d21eb938918ed036b4d81bb7}
+      \strng{authorbibnamehash}{0aa70f82d21eb938918ed036b4d81bb7}
+      \strng{authornamehash}{0aa70f82d21eb938918ed036b4d81bb7}
+      \strng{authorfullhash}{0aa70f82d21eb938918ed036b4d81bb7}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Embedded AI Systems}
+      \field{number}{4}
+      \field{title}{Latency Optimization in Real-Time Fitness Tracking Systems Using Edge AI}
+      \field{volume}{10}
+      \field{year}{2022}
+      \field{pages}{243\bibrangedash 251}
+      \range{pages}{9}
+    \endentry
+    \entry{singh2022yoga}{article}{}
+      \name{author}{2}{}{%
+        {{hash=535b46081523fc5c5dcfaba2a621d930}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=5ec93f55113c5e6475f5c203c1872d7d}{%
+           family={Biswas},
+           familyi={B\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{1f2406c4129fec4af06455440ee3950f}
+      \strng{fullhash}{1f2406c4129fec4af06455440ee3950f}
+      \strng{bibnamehash}{1f2406c4129fec4af06455440ee3950f}
+      \strng{authorbibnamehash}{1f2406c4129fec4af06455440ee3950f}
+      \strng{authornamehash}{1f2406c4129fec4af06455440ee3950f}
+      \strng{authorfullhash}{1f2406c4129fec4af06455440ee3950f}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Computer Applications}
+      \field{number}{33}
+      \field{title}{Real-time yoga posture recognition using YOLOv4 for fitness monitoring}
+      \field{volume}{182}
+      \field{year}{2022}
+      \field{pages}{12\bibrangedash 18}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.5120/ijca2022922543
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.5120/ijca2022922543
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.5120/ijca2022922543
+      \endverb
+    \endentry
+    \entry{wang2023posecorrect}{article}{}
+      \name{author}{3}{}{%
+        {{hash=49a19e08791a3dc09c932ff975949361}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jing},
+           giveni={J\bibinitperiod}}}%
+        {{hash=baf935fbb30188bc22662909283a8343}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yichen},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=45fc0568f15b89712e9e67375ff0d1ca}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Rui},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{bb255b96d1bb6f677f7841b684efd08c}
+      \strng{fullhash}{c4f3af928b84753f28b9b6ff2c593c8d}
+      \strng{bibnamehash}{c4f3af928b84753f28b9b6ff2c593c8d}
+      \strng{authorbibnamehash}{c4f3af928b84753f28b9b6ff2c593c8d}
+      \strng{authornamehash}{bb255b96d1bb6f677f7841b684efd08c}
+      \strng{authorfullhash}{c4f3af928b84753f28b9b6ff2c593c8d}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Applied Artificial Intelligence}
+      \field{number}{5}
+      \field{title}{PoseCorrect: Real-Time Posture Correction Using YOLOv7 and MediaPipe}
+      \field{volume}{37}
+      \field{year}{2023}
+      \field{pages}{512\bibrangedash 530}
+      \range{pages}{19}
+    \endentry
+    \entry{yahiaoui2021posture}{article}{}
+      \name{author}{3}{}{%
+        {{hash=91bc746d6d8757268857569aef4bac59}{%
+           family={Yahiaoui},
+           familyi={Y\bibinitperiod},
+           given={I.},
+           giveni={I\bibinitperiod}}}%
+        {{hash=98a90ad2ac6d0934298d01f9c3baa494}{%
+           family={Kherbouche},
+           familyi={K\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=e988146647810b70d65a075a5ba8477a}{%
+           family={Hattab},
+           familyi={H\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{82c0220b54d7da1cb5efdf3ce6d9dbdd}
+      \strng{fullhash}{00db9535d575da456404f331c80f5fdf}
+      \strng{bibnamehash}{00db9535d575da456404f331c80f5fdf}
+      \strng{authorbibnamehash}{00db9535d575da456404f331c80f5fdf}
+      \strng{authornamehash}{82c0220b54d7da1cb5efdf3ce6d9dbdd}
+      \strng{authorfullhash}{00db9535d575da456404f331c80f5fdf}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Healthcare Engineering}
+      \field{title}{AI-driven posture correction system for upper body exercises using visual markers}
+      \field{volume}{2021}
+      \field{year}{2021}
+      \field{pages}{5587453}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1155/2021/5587453
+      \endverb
+    \endentry
+    \entry{zhang2022fusiondetection}{article}{}
+      \name{author}{2}{}{%
+        {{hash=08c1e9a58399d68669c800dc1ee6607b}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Qiang},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=1fffcefedf3ee0de8d6eaf54ce15af5e}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Xiaoming},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{d9f0b9b1a0802b264f739df3ae5b3891}
+      \strng{fullhash}{d9f0b9b1a0802b264f739df3ae5b3891}
+      \strng{bibnamehash}{d9f0b9b1a0802b264f739df3ae5b3891}
+      \strng{authorbibnamehash}{d9f0b9b1a0802b264f739df3ae5b3891}
+      \strng{authornamehash}{d9f0b9b1a0802b264f739df3ae5b3891}
+      \strng{authorfullhash}{d9f0b9b1a0802b264f739df3ae5b3891}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+      \field{number}{3}
+      \field{title}{Fusion of Object Detection and Pose Estimation for Human Action Understanding}
+      \field{volume}{45}
+      \field{year}{2022}
+      \field{pages}{1285\bibrangedash 1358}
+      \range{pages}{74}
+    \endentry
+    \entry{zhang2021mediapipe}{article}{}
+      \name{author}{3}{}{%
+        {{hash=b96e05ed0e1b08189597f7c933749b97}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Zhi},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=78aff445821e97e052549a5d4a0c7a1a}{%
+           family={Su},
+           familyi={S\bibinitperiod},
+           given={Yifan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e8c0010ab32e4255b70bd8d9fefdf5cd}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Qiang},
+           giveni={Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{fd8d560e86f80f8cad99db9c958e70ca}
+      \strng{fullhash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \strng{bibnamehash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \strng{authorbibnamehash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \strng{authornamehash}{fd8d560e86f80f8cad99db9c958e70ca}
+      \strng{authorfullhash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Computer Vision Research}
+      \field{number}{2}
+      \field{title}{MediaPipe Pose for Motion Analysis: An Evaluation of Accuracy and Performance}
+      \field{volume}{14}
+      \field{year}{2021}
+      \field{pages}{157\bibrangedash 169}
+      \range{pages}{13}
+    \endentry
+    \entry{zhao2022yololimits}{inproceedings}{}
+      \name{author}{2}{}{%
+        {{hash=82ea44fefddb42131882b63bffcc3639}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Ting},
+           giveni={T\bibinitperiod}}}%
+        {{hash=4009e963a9f7a218cfa1e91b974fefa0}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Xin},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{82590b659638880511e0813686fa3dea}
+      \strng{fullhash}{82590b659638880511e0813686fa3dea}
+      \strng{bibnamehash}{82590b659638880511e0813686fa3dea}
+      \strng{authorbibnamehash}{82590b659638880511e0813686fa3dea}
+      \strng{authornamehash}{82590b659638880511e0813686fa3dea}
+      \strng{authorfullhash}{82590b659638880511e0813686fa3dea}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 2022 Conference on Intelligent Vision Systems}
+      \field{title}{Object Detection in Challenging Environments: Limitations of YOLO Models}
+      \field{year}{2022}
+    \endentry
+  \enddatalist
+  \missing{li2022cnnpose}
+\endrefsection
+
+\refsection{3}
+  \datalist[entry]{anyt/global//global/global}
+    \entry{andriluka2014pose}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=179ff7227278bb542704b73acc3e138f}{%
+           family={Andriluka},
+           familyi={A\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d0bf922a0cf989718e4354e6a7d2fb15}{%
+           family={Pishchulin},
+           familyi={P\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=149bfa8766932e7060663fe305dbd45e}{%
+           family={Gehler},
+           familyi={G\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=973905c3dee4c2dbd8d57f0f0aa2b886}{%
+           family={Schiele},
+           familyi={S\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{17098e6666010911ec92efefc1cfba13}
+      \strng{fullhash}{0e518198e0d63405f874b33d81fd5d62}
+      \strng{bibnamehash}{0e518198e0d63405f874b33d81fd5d62}
+      \strng{authorbibnamehash}{0e518198e0d63405f874b33d81fd5d62}
+      \strng{authornamehash}{17098e6666010911ec92efefc1cfba13}
+      \strng{authorfullhash}{0e518198e0d63405f874b33d81fd5d62}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{2D Human Pose Estimation: New Benchmark and State of the Art Analysis}
+      \field{year}{2014}
+      \field{pages}{3686\bibrangedash 3693}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/CVPR.2014.471
+      \endverb
+    \endentry
+    \entry{hevner2004design}{article}{}
+      \name{author}{4}{}{%
+        {{hash=e054261c7f1739e1ba1db0a45e385c1b}{%
+           family={Hevner},
+           familyi={H\bibinitperiod},
+           given={Alan\bibnamedelima R.},
+           giveni={A\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=5aec260b5b1381edc4b8ff6755f2d543}{%
+           family={March},
+           familyi={M\bibinitperiod},
+           given={Salvatore\bibnamedelima T.},
+           giveni={S\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=c518c214dc9e77148493e9ea47f505ab}{%
+           family={Park},
+           familyi={P\bibinitperiod},
+           given={Jinsoo},
+           giveni={J\bibinitperiod}}}%
+        {{hash=65565df90d4793da7a2f20e5e1b07345}{%
+           family={Ram},
+           familyi={R\bibinitperiod},
+           given={Sudha},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{77b3350005135e016e7a83431f326d8f}
+      \strng{fullhash}{b163bef761d9a2c79a3d232595321775}
+      \strng{bibnamehash}{b163bef761d9a2c79a3d232595321775}
+      \strng{authorbibnamehash}{b163bef761d9a2c79a3d232595321775}
+      \strng{authornamehash}{77b3350005135e016e7a83431f326d8f}
+      \strng{authorfullhash}{b163bef761d9a2c79a3d232595321775}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{MIS Quarterly}
+      \field{number}{1}
+      \field{title}{Design Science in Information Systems Research}
+      \field{volume}{28}
+      \field{year}{2004}
+      \field{pages}{75\bibrangedash 105}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.2307/25148625
+      \endverb
+    \endentry
+    \entry{huang2022squat}{article}{}
+      \name{author}{2}{}{%
+        {{hash=044f98dcc344819e103613bbe3ed5abf}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=f6ff47fcc7546ac2af97e4e9a302d3c4}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{04d3e280153e661aeece010ef7b6fc4c}
+      \strng{fullhash}{04d3e280153e661aeece010ef7b6fc4c}
+      \strng{bibnamehash}{04d3e280153e661aeece010ef7b6fc4c}
+      \strng{authorbibnamehash}{04d3e280153e661aeece010ef7b6fc4c}
+      \strng{authornamehash}{04d3e280153e661aeece010ef7b6fc4c}
+      \strng{authorfullhash}{04d3e280153e661aeece010ef7b6fc4c}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sensors}
+      \field{number}{10}
+      \field{title}{Pose-based real-time squat assessment using joint angle deviation analysis}
+      \field{volume}{22}
+      \field{year}{2022}
+      \field{pages}{3971}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/s22103971
+      \endverb
+    \endentry
+    \entry{iqbal2023yogapose}{article}{}
+      \name{author}{4}{}{%
+        {{hash=00e5a41b2a467e47674b355f6209c8e1}{%
+           family={Iqbal},
+           familyi={I\bibinitperiod},
+           given={Azfar},
+           giveni={A\bibinitperiod}}}%
+        {{hash=f10e325d88c93dd430d34852761224c4}{%
+           family={Shahid},
+           familyi={S\bibinitperiod},
+           given={Muhammad},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a3317bd2fb276f6a5c07a8f8fdeffd5d}{%
+           family={Rehman},
+           familyi={R\bibinitperiod},
+           given={Hafiz\bibnamedelima T.},
+           giveni={H\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=ba36503f9642c0fec3e144906e3e46e0}{%
+           family={Shaukat},
+           familyi={S\bibinitperiod},
+           given={Farooq},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{2046b5a84c0bed45ce66a4840a78bcb6}
+      \strng{fullhash}{6b0b69e8238579c6e0911988e7955e28}
+      \strng{bibnamehash}{6b0b69e8238579c6e0911988e7955e28}
+      \strng{authorbibnamehash}{6b0b69e8238579c6e0911988e7955e28}
+      \strng{authornamehash}{2046b5a84c0bed45ce66a4840a78bcb6}
+      \strng{authorfullhash}{6b0b69e8238579c6e0911988e7955e28}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Human--Computer Interaction}
+      \field{number}{4}
+      \field{title}{YogaPose: An AI-Based System for Correct Yoga Pose Estimation Using MediaPipe}
+      \field{volume}{39}
+      \field{year}{2023}
+      \field{pages}{862\bibrangedash 872}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1080/10447318.2022.2105994
+      \endverb
+    \endentry
+    \entry{jocher2023yolov8}{article}{}
+      \name{author}{3}{}{%
+        {{hash=c5c5e5cd7f4f477f617289b32613deb0}{%
+           family={Jocher},
+           familyi={J\bibinitperiod},
+           given={Glenn},
+           giveni={G\bibinitperiod}}}%
+        {{hash=ec281637802454e8df4de72f3b1ee401}{%
+           family={Chaurasia},
+           familyi={C\bibinitperiod},
+           given={Ayush},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a51b228f91aabbda882b6f97f09e9077}{%
+           family={Qiu},
+           familyi={Q\bibinitperiod},
+           given={Ji},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{b71b7268164b9120e178882fafc98c9e}
+      \strng{fullhash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \strng{bibnamehash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \strng{authorbibnamehash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \strng{authornamehash}{b71b7268164b9120e178882fafc98c9e}
+      \strng{authorfullhash}{9b35d2a6ce1f52e39a8bed70c3dff920}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{arXiv Preprint}
+      \field{title}{YOLOv8: Real-Time Object Detection and Segmentation}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.48550/arXiv.2302.10234
+      \endverb
+      \verb{eprint}
+      \verb 2302.10234
+      \endverb
+    \endentry
+    \entry{kasanen1993constructive}{article}{}
+      \name{author}{3}{}{%
+        {{hash=0bb54f80e47dad31a68238eba0b48dd3}{%
+           family={Kasanen},
+           familyi={K\bibinitperiod},
+           given={Eero},
+           giveni={E\bibinitperiod}}}%
+        {{hash=01117041a337969a408fe074d1374661}{%
+           family={Lukka},
+           familyi={L\bibinitperiod},
+           given={Kari},
+           giveni={K\bibinitperiod}}}%
+        {{hash=f093827199b17067bb1f7eccd630b046}{%
+           family={Siitonen},
+           familyi={S\bibinitperiod},
+           given={Antti},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{630263f9f5c223ac4b6eeab0b6e2f0cd}
+      \strng{fullhash}{1c2e822c62b7b009e7488559b07366ac}
+      \strng{bibnamehash}{1c2e822c62b7b009e7488559b07366ac}
+      \strng{authorbibnamehash}{1c2e822c62b7b009e7488559b07366ac}
+      \strng{authornamehash}{630263f9f5c223ac4b6eeab0b6e2f0cd}
+      \strng{authorfullhash}{1c2e822c62b7b009e7488559b07366ac}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Management Accounting Research}
+      \field{title}{The Constructive Approach in Management Accounting Research}
+      \field{volume}{5}
+      \field{year}{1993}
+      \field{pages}{243\bibrangedash 264}
+      \range{pages}{22}
+    \endentry
+    \entry{lugaresi2019mediapipe}{article}{}
+      \name{author}{5}{}{%
+        {{hash=ec152126f5b7712b4664db54b34b4645}{%
+           family={Lugaresi},
+           familyi={L\bibinitperiod},
+           given={Camillo},
+           giveni={C\bibinitperiod}}}%
+        {{hash=77fda363420ba6fda06734fdf39d42f2}{%
+           family={Tang},
+           familyi={T\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=dad25ea51a1836752055f4a2d7219aeb}{%
+           family={Nash},
+           familyi={N\bibinitperiod},
+           given={Hartwig},
+           giveni={H\bibinitperiod}}}%
+        {{hash=d1bfe94b1597bccc6478c59114384999}{%
+           family={McGuire},
+           familyi={M\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9198875e86ed02d2a3e38d9c92de1902}{%
+           family={Chang},
+           familyi={C\bibinitperiod},
+           given={Clifford\bibnamedelima L.},
+           giveni={C\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{61a5cc34be11c6018e3b2391e9ea2937}
+      \strng{fullhash}{3aa80e1d7a5c0731437b5c9f57fd8f9b}
+      \strng{bibnamehash}{3aa80e1d7a5c0731437b5c9f57fd8f9b}
+      \strng{authorbibnamehash}{3aa80e1d7a5c0731437b5c9f57fd8f9b}
+      \strng{authornamehash}{61a5cc34be11c6018e3b2391e9ea2937}
+      \strng{authorfullhash}{3aa80e1d7a5c0731437b5c9f57fd8f9b}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:1906.08172}
+      \field{title}{MediaPipe: A Framework for Building Perception Pipelines}
+      \field{year}{2019}
+    \endentry
+    \entry{lukka2003constructive}{incollection}{}
+      \name{author}{1}{}{%
+        {{hash=01117041a337969a408fe074d1374661}{%
+           family={Lukka},
+           familyi={L\bibinitperiod},
+           given={Kari},
+           giveni={K\bibinitperiod}}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=dc9c6776932fab5704a3692ad4e546ce}{%
+           family={Ojala},
+           familyi={O\bibinitperiod},
+           given={Jari},
+           giveni={J\bibinitperiod}}}%
+        {{hash=785710fa1c5f46444380c621c1e980c9}{%
+           family={Hilmola},
+           familyi={H\bibinitperiod},
+           given={Olli-Pekka},
+           giveni={O\bibinithyphendelim P\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Turku School of Economics}%
+        {Business Administration}%
+      }
+      \strng{namehash}{01117041a337969a408fe074d1374661}
+      \strng{fullhash}{01117041a337969a408fe074d1374661}
+      \strng{bibnamehash}{01117041a337969a408fe074d1374661}
+      \strng{authorbibnamehash}{01117041a337969a408fe074d1374661}
+      \strng{authornamehash}{01117041a337969a408fe074d1374661}
+      \strng{authorfullhash}{01117041a337969a408fe074d1374661}
+      \strng{editorbibnamehash}{3261227942dab306d03a32184444d8f7}
+      \strng{editornamehash}{3261227942dab306d03a32184444d8f7}
+      \strng{editorfullhash}{3261227942dab306d03a32184444d8f7}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Case Study Research in Logistics}
+      \field{title}{The Constructive Research Approach}
+      \field{year}{2003}
+      \field{pages}{83\bibrangedash 101}
+      \range{pages}{19}
+    \endentry
+    \entry{powers2011roc}{article}{}
+      \name{author}{1}{}{%
+        {{hash=590aed25666f7ee9c7f2009bd208cea8}{%
+           family={Powers},
+           familyi={P\bibinitperiod},
+           given={David\bibnamedelimb M.\bibnamedelimi W.},
+           giveni={D\bibinitperiod\bibinitdelim M\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{590aed25666f7ee9c7f2009bd208cea8}
+      \strng{fullhash}{590aed25666f7ee9c7f2009bd208cea8}
+      \strng{bibnamehash}{590aed25666f7ee9c7f2009bd208cea8}
+      \strng{authorbibnamehash}{590aed25666f7ee9c7f2009bd208cea8}
+      \strng{authornamehash}{590aed25666f7ee9c7f2009bd208cea8}
+      \strng{authorfullhash}{590aed25666f7ee9c7f2009bd208cea8}
+      \field{extraname}{1}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Machine Learning Technologies}
+      \field{note}{Retrieved from \url{https://arxiv.org/abs/2010.16061}}
+      \field{number}{1}
+      \field{title}{Evaluation: From Precision, Recall and F-Measure to ROC, Informedness, Markedness and Correlation}
+      \field{volume}{2}
+      \field{year}{2011}
+      \field{pages}{37\bibrangedash 63}
+      \range{pages}{27}
+    \endentry
+    \entry{powers2011evaluation}{article}{}
+      \name{author}{1}{}{%
+        {{hash=5274f0cab089440f7387b99bbe801213}{%
+           family={Powers},
+           familyi={P\bibinitperiod},
+           given={David\bibnamedelimb Martin\bibnamedelima Ward},
+           giveni={D\bibinitperiod\bibinitdelim M\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{5274f0cab089440f7387b99bbe801213}
+      \strng{fullhash}{5274f0cab089440f7387b99bbe801213}
+      \strng{bibnamehash}{5274f0cab089440f7387b99bbe801213}
+      \strng{authorbibnamehash}{5274f0cab089440f7387b99bbe801213}
+      \strng{authornamehash}{5274f0cab089440f7387b99bbe801213}
+      \strng{authorfullhash}{5274f0cab089440f7387b99bbe801213}
+      \field{extraname}{2}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Machine Learning Technologies}
+      \field{number}{1}
+      \field{title}{Evaluation: From Precision, Recall and F-Measure to ROC, Informedness, Markedness \& Correlation}
+      \field{volume}{2}
+      \field{year}{2011}
+      \field{pages}{37\bibrangedash 63}
+      \range{pages}{27}
+    \endentry
+    \entry{rahmati2022deep}{article}{}
+      \name{author}{3}{}{%
+        {{hash=2d3362af990023d19d092dacb1cad452}{%
+           family={Rahmati},
+           familyi={R\bibinitperiod},
+           given={Mohammad},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d2f0a2cd28236992878a99779e4ef119}{%
+           family={Mahoor},
+           familyi={M\bibinitperiod},
+           given={Mohammad\bibnamedelima H.},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=58045a44adef2564a2775e755b0d4e6b}{%
+           family={Shakiba},
+           familyi={S\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{256635c5b13b3815794a3d8000dfd543}
+      \strng{fullhash}{32d0119742eaee9365a53058de26fb02}
+      \strng{bibnamehash}{32d0119742eaee9365a53058de26fb02}
+      \strng{authorbibnamehash}{32d0119742eaee9365a53058de26fb02}
+      \strng{authornamehash}{256635c5b13b3815794a3d8000dfd543}
+      \strng{authorfullhash}{32d0119742eaee9365a53058de26fb02}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Artificial Intelligence in Sports}
+      \field{number}{4}
+      \field{title}{Deep Learning for Human Motion Analysis in Sports and Rehabilitation: A Review}
+      \field{volume}{10}
+      \field{year}{2022}
+      \field{pages}{98\bibrangedash 117}
+      \range{pages}{20}
+    \endentry
+    \entry{redmon2018yolov3}{article}{}
+      \name{author}{2}{}{%
+        {{hash=0712b65985612db5b055749502dad611}{%
+           family={Redmon},
+           familyi={R\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=3bbe7ca290dea3886736153a91529beb}{%
+           family={Farhadi},
+           familyi={F\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{b218f86d6ca30ff62884f4b60520aa63}
+      \strng{fullhash}{b218f86d6ca30ff62884f4b60520aa63}
+      \strng{bibnamehash}{b218f86d6ca30ff62884f4b60520aa63}
+      \strng{authorbibnamehash}{b218f86d6ca30ff62884f4b60520aa63}
+      \strng{authornamehash}{b218f86d6ca30ff62884f4b60520aa63}
+      \strng{authorfullhash}{b218f86d6ca30ff62884f4b60520aa63}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.CV}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{arXiv}
+      \field{title}{YOLOv3: An incremental improvement}
+      \field{volume}{abs/1804.02767}
+      \field{year}{2018}
+      \verb{eprint}
+      \verb 1804.02767
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1804.02767
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1804.02767
+      \endverb
+    \endentry
+    \entry{saponas2013exercise}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=14e6b47a9421e88a2ce09b310e9881d7}{%
+           family={Saponas},
+           familyi={S\bibinitperiod},
+           given={Thomas\bibnamedelima S.},
+           giveni={T\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=47e0125b309fc3e3f43ddf54d80615dd}{%
+           family={Lester},
+           familyi={L\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=490a72caa67b9eb861ed0fe4cbe8e069}{%
+           family={Hartung},
+           familyi={H\bibinitperiod},
+           given={Carl},
+           giveni={C\bibinitperiod}}}%
+        {{hash=32cd1619e76489b02fc8c206b43d2b6c}{%
+           family={Borriello},
+           familyi={B\bibinitperiod},
+           given={Gaetano},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York, NY}%
+      }
+      \list{publisher}{1}{%
+        {ACM}%
+      }
+      \strng{namehash}{e97d6a22277d7d2ebcaef070f0df3baf}
+      \strng{fullhash}{549aabdd2c43f47c6e510b2ddccba74d}
+      \strng{bibnamehash}{549aabdd2c43f47c6e510b2ddccba74d}
+      \strng{authorbibnamehash}{549aabdd2c43f47c6e510b2ddccba74d}
+      \strng{authornamehash}{e97d6a22277d7d2ebcaef070f0df3baf}
+      \strng{authorfullhash}{549aabdd2c43f47c6e510b2ddccba74d}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 26th Annual ACM Symposium on User Interface Software and Technology (UIST '13)}
+      \field{title}{Enabling Real-Time Feedback in Exercise Using Pose Recognition}
+      \field{year}{2013}
+    \endentry
+    \entry{yu2021fitness}{article}{}
+      \name{author}{3}{}{%
+        {{hash=36c3a7c4b7df7f39ac811cd870a20dfa}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Hao},
+           giveni={H\bibinitperiod}}}%
+        {{hash=4244d3035af223a05554bdb0c6952b02}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Xiaoyu},
+           giveni={X\bibinitperiod}}}%
+        {{hash=7f716c207f29a9f09b9764f354497a91}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Hong},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{680af3925244b56944acc716b986149c}
+      \strng{fullhash}{76a5fe86bff5bf03f2fae323d7e0bdfb}
+      \strng{bibnamehash}{76a5fe86bff5bf03f2fae323d7e0bdfb}
+      \strng{authorbibnamehash}{76a5fe86bff5bf03f2fae323d7e0bdfb}
+      \strng{authornamehash}{680af3925244b56944acc716b986149c}
+      \strng{authorfullhash}{76a5fe86bff5bf03f2fae323d7e0bdfb}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Procedia Computer Science}
+      \field{title}{Real-time Feedback System for Fitness Training Based on Pose Estimation}
+      \field{volume}{179}
+      \field{year}{2021}
+      \field{pages}{302\bibrangedash 309}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1016/j.procs.2021.01.024
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+
+\refsection{4}
+  \datalist[entry]{anyt/global//global/global}
+    \entry{cheng2021pose}{article}{}
+      \name{author}{4}{}{%
+        {{hash=8c10926b1fb7ed5664c4f7d4b39f46bf}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Hongyu},
+           giveni={H\bibinitperiod}}}%
+        {{hash=af9f7c73a3775f453b93fd3e906dd877}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Zhi},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=5c689f5303ffb71b39f1ed4cdaae6270}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Wei},
+           giveni={W\bibinitperiod}}}%
+        {{hash=8122a3d6a03a760d8623a0612f7dfe4d}{%
+           family={Tan},
+           familyi={T\bibinitperiod},
+           given={Yan},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{66c834fd80ed54c9b3ca6c8bd7476f82}
+      \strng{fullhash}{63c7cd5e14ad690cdaa934c4a0ee8df3}
+      \strng{bibnamehash}{63c7cd5e14ad690cdaa934c4a0ee8df3}
+      \strng{authorbibnamehash}{63c7cd5e14ad690cdaa934c4a0ee8df3}
+      \strng{authornamehash}{66c834fd80ed54c9b3ca6c8bd7476f82}
+      \strng{authorfullhash}{63c7cd5e14ad690cdaa934c4a0ee8df3}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sensors}
+      \field{number}{13}
+      \field{title}{Human Pose Estimation in Sports: A Review}
+      \field{volume}{21}
+      \field{year}{2021}
+      \field{pages}{4404}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/s21134404
+      \endverb
+    \endentry
+    \entry{guler2018densepose}{inproceedings}{}
+      \name{author}{3}{}{%
+        {{hash=be526c8a11961210b755552d6bb05143}{%
+           family={Güler},
+           familyi={G\bibinitperiod},
+           given={R{ı}za\bibnamedelima Alp},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=6ff34c28edc9dbeffd3f6181c331596a}{%
+           family={Neverova},
+           familyi={N\bibinitperiod},
+           given={Natalia},
+           giveni={N\bibinitperiod}}}%
+        {{hash=c2ab5c413745093191463102e54727f3}{%
+           family={Kokkinos},
+           familyi={K\bibinitperiod},
+           given={Iasonas},
+           giveni={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{21e92ced889b40ace81b0e60e2975e41}
+      \strng{fullhash}{e8654a017a4759525910559f526084de}
+      \strng{bibnamehash}{e8654a017a4759525910559f526084de}
+      \strng{authorbibnamehash}{e8654a017a4759525910559f526084de}
+      \strng{authornamehash}{21e92ced889b40ace81b0e60e2975e41}
+      \strng{authorfullhash}{e8654a017a4759525910559f526084de}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{DensePose: Dense Human Pose Estimation In The Wild}
+      \field{year}{2018}
+      \field{pages}{7297\bibrangedash 7306}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/CVPR.2018.00762
+      \endverb
+    \endentry
+    \entry{huang2019pose}{article}{}
+      \name{author}{3}{}{%
+        {{hash=553ef473a48daa79f20b17c3a4d363ac}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Yafei},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=a93b8226adf7f0cb3e5e0e30fbc9c177}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yuan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=4a5c69e514f00961901616047782d0d6}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Wei},
+           giveni={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{9bb14902edf71728a3a5af713de1dc3b}
+      \strng{fullhash}{0bbe5aa0fd53ad3276e080dbb1b89eae}
+      \strng{bibnamehash}{0bbe5aa0fd53ad3276e080dbb1b89eae}
+      \strng{authorbibnamehash}{0bbe5aa0fd53ad3276e080dbb1b89eae}
+      \strng{authornamehash}{9bb14902edf71728a3a5af713de1dc3b}
+      \strng{authorfullhash}{0bbe5aa0fd53ad3276e080dbb1b89eae}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Procedia Computer Science}
+      \field{title}{Human Action Recognition Using Pose-based Features and Cosine Similarity Classifier}
+      \field{volume}{147}
+      \field{year}{2019}
+      \field{pages}{394\bibrangedash 399}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1016/j.procs.2019.01.241
+      \endverb
+    \endentry
+    \entry{jocher2023yolov8doc}{misc}{}
+      \name{author}{3}{}{%
+        {{hash=0735a4f81dce7804b1b5442a81449fe6}{%
+           family={Jocher},
+           familyi={J\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=36ec97faa089402901443964b5d9d3a0}{%
+           family={Chaurasia},
+           familyi={C\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=33444d427eb12066a2c6989e16508f67}{%
+           family={Stoken},
+           familyi={S\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{988722af31219640c3fd30204f902571}
+      \strng{fullhash}{88d807b8d11e6a26d1c43a7f5cfe8306}
+      \strng{bibnamehash}{88d807b8d11e6a26d1c43a7f5cfe8306}
+      \strng{authorbibnamehash}{88d807b8d11e6a26d1c43a7f5cfe8306}
+      \strng{authornamehash}{988722af31219640c3fd30204f902571}
+      \strng{authorfullhash}{88d807b8d11e6a26d1c43a7f5cfe8306}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Ultralytics Documentation}
+      \field{title}{YOLOv8: Ultralytics open-source object detection model}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://docs.ultralytics.com/
+      \endverb
+      \verb{url}
+      \verb https://docs.ultralytics.com/
+      \endverb
+    \endentry
+    \entry{joo2023interactiveai}{inproceedings}{}
+      \name{author}{3}{}{%
+        {{hash=ec3cf8e6c16896c8d2965dbe5d7e12bb}{%
+           family={Joo},
+           familyi={J\bibinitperiod},
+           given={Hyun},
+           giveni={H\bibinitperiod}}}%
+        {{hash=d37f48fdfe26da1e88fe51d4b241e4ba}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Jaemin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=2bd691d56beb484aa235c8e5be836697}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Donghwan},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{c5a91b1a6e7aedacac8065bc4f2dddbb}
+      \strng{fullhash}{8fcf593557da649ffeb6546a4c94473e}
+      \strng{bibnamehash}{8fcf593557da649ffeb6546a4c94473e}
+      \strng{authorbibnamehash}{8fcf593557da649ffeb6546a4c94473e}
+      \strng{authornamehash}{c5a91b1a6e7aedacac8065bc4f2dddbb}
+      \strng{authorfullhash}{8fcf593557da649ffeb6546a4c94473e}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the ACM Conference on Interactive Applications in Sports}
+      \field{title}{An Interactive AI Trainer with Real-Time Pose Feedback for Functional Training}
+      \field{year}{2023}
+      \field{pages}{91\bibrangedash 100}
+      \range{pages}{10}
+    \endentry
+    \entry{kapuscinski2022poseyoga}{article}{}
+      \name{author}{3}{}{%
+        {{hash=4ee5d48f0f0fc175a3403f2623951aad}{%
+           family={Kapuscinski},
+           familyi={K\bibinitperiod},
+           given={Tomasz},
+           giveni={T\bibinitperiod}}}%
+        {{hash=5f06d1cd958f7e7f0859650dcd14d565}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Meng},
+           giveni={M\bibinitperiod}}}%
+        {{hash=567e4d86bd127f2a4933d46bb58788f7}{%
+           family={Alavi},
+           familyi={A\bibinitperiod},
+           given={Amir},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{9395f296467be59bfb72f8cb5b144505}
+      \strng{fullhash}{35b6e1030ef766bce7d4032546cc0161}
+      \strng{bibnamehash}{35b6e1030ef766bce7d4032546cc0161}
+      \strng{authorbibnamehash}{35b6e1030ef766bce7d4032546cc0161}
+      \strng{authornamehash}{9395f296467be59bfb72f8cb5b144505}
+      \strng{authorfullhash}{35b6e1030ef766bce7d4032546cc0161}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Ambient Intelligence and Humanized Computing}
+      \field{title}{Pose-Based Yoga Posture Evaluation Using MediaPipe and Deep Learning}
+      \field{year}{2022}
+    \endentry
+    \entry{mahajan2023posebased}{article}{}
+      \name{author}{2}{}{%
+        {{hash=b6697dd7a39d2433877a8bab6b469329}{%
+           family={Mahajan},
+           familyi={M\bibinitperiod},
+           given={Ananya},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d3f9525bb563346c2942eacd0f5a1bbb}{%
+           family={Sinha},
+           familyi={S\bibinitperiod},
+           given={Rohan},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{fe2aa54835b38f4a7723a81bad82894e}
+      \strng{fullhash}{fe2aa54835b38f4a7723a81bad82894e}
+      \strng{bibnamehash}{fe2aa54835b38f4a7723a81bad82894e}
+      \strng{authorbibnamehash}{fe2aa54835b38f4a7723a81bad82894e}
+      \strng{authornamehash}{fe2aa54835b38f4a7723a81bad82894e}
+      \strng{authorfullhash}{fe2aa54835b38f4a7723a81bad82894e}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Artificial Intelligence in Health}
+      \field{number}{3}
+      \field{title}{A Pose-Based Real-Time Exercise Correction System Using MediaPipe}
+      \field{volume}{11}
+      \field{year}{2023}
+      \field{pages}{245\bibrangedash 258}
+      \range{pages}{14}
+    \endentry
+    \entry{rahmati2022deep}{article}{}
+      \name{author}{3}{}{%
+        {{hash=2d3362af990023d19d092dacb1cad452}{%
+           family={Rahmati},
+           familyi={R\bibinitperiod},
+           given={Mohammad},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d2f0a2cd28236992878a99779e4ef119}{%
+           family={Mahoor},
+           familyi={M\bibinitperiod},
+           given={Mohammad\bibnamedelima H.},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=58045a44adef2564a2775e755b0d4e6b}{%
+           family={Shakiba},
+           familyi={S\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{256635c5b13b3815794a3d8000dfd543}
+      \strng{fullhash}{32d0119742eaee9365a53058de26fb02}
+      \strng{bibnamehash}{32d0119742eaee9365a53058de26fb02}
+      \strng{authorbibnamehash}{32d0119742eaee9365a53058de26fb02}
+      \strng{authornamehash}{256635c5b13b3815794a3d8000dfd543}
+      \strng{authorfullhash}{32d0119742eaee9365a53058de26fb02}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Artificial Intelligence in Sports}
+      \field{number}{4}
+      \field{title}{Deep Learning for Human Motion Analysis in Sports and Rehabilitation: A Review}
+      \field{volume}{10}
+      \field{year}{2022}
+      \field{pages}{98\bibrangedash 117}
+      \range{pages}{20}
+    \endentry
+    \entry{singh2023yolov8fitness}{article}{}
+      \name{author}{2}{}{%
+        {{hash=5f53293c10dc2f8e7636b922a1fe8465}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Aman},
+           giveni={A\bibinitperiod}}}%
+        {{hash=9512e16d13aa7856fa8fcf5cdd628121}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Vishal},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{4353820e503cdcc17065f849171529c5}
+      \strng{fullhash}{4353820e503cdcc17065f849171529c5}
+      \strng{bibnamehash}{4353820e503cdcc17065f849171529c5}
+      \strng{authorbibnamehash}{4353820e503cdcc17065f849171529c5}
+      \strng{authornamehash}{4353820e503cdcc17065f849171529c5}
+      \strng{authorfullhash}{4353820e503cdcc17065f849171529c5}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Artificial Intelligence in Health and Sports}
+      \field{number}{2}
+      \field{title}{Implementation of YOLOv8 in Fitness Applications for Exercise Detection}
+      \field{volume}{5}
+      \field{year}{2023}
+      \field{pages}{45\bibrangedash 53}
+      \range{pages}{9}
+    \endentry
+    \entry{singh2022yoga}{article}{}
+      \name{author}{2}{}{%
+        {{hash=535b46081523fc5c5dcfaba2a621d930}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=5ec93f55113c5e6475f5c203c1872d7d}{%
+           family={Biswas},
+           familyi={B\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{1f2406c4129fec4af06455440ee3950f}
+      \strng{fullhash}{1f2406c4129fec4af06455440ee3950f}
+      \strng{bibnamehash}{1f2406c4129fec4af06455440ee3950f}
+      \strng{authorbibnamehash}{1f2406c4129fec4af06455440ee3950f}
+      \strng{authornamehash}{1f2406c4129fec4af06455440ee3950f}
+      \strng{authorfullhash}{1f2406c4129fec4af06455440ee3950f}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Computer Applications}
+      \field{number}{33}
+      \field{title}{Real-time yoga posture recognition using YOLOv4 for fitness monitoring}
+      \field{volume}{182}
+      \field{year}{2022}
+      \field{pages}{12\bibrangedash 18}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.5120/ijca2022922543
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.5120/ijca2022922543
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.5120/ijca2022922543
+      \endverb
+    \endentry
+    \entry{wang2023yolov7}{article}{}
+      \name{author}{3}{}{%
+        {{hash=8e89dcb803fceedaac3459e5e9a191d8}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={C.-Y.},
+           giveni={C\bibinithyphendelim Y\bibinitperiod}}}%
+        {{hash=96aa07b64a1b86ab7aeae9071ee08b47}{%
+           family={Bochkovskiy},
+           familyi={B\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=8009eb32a1168c24b607faa34283c76b}{%
+           family={Liao},
+           familyi={L\bibinitperiod},
+           given={H.-Y.\bibnamedelimi M.},
+           giveni={H\bibinithyphendelim Y\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{696dc57a62d2bd908b64212c0b1b9a77}
+      \strng{fullhash}{e0224291d0b5a89bd8ce84e1829af6a2}
+      \strng{bibnamehash}{e0224291d0b5a89bd8ce84e1829af6a2}
+      \strng{authorbibnamehash}{e0224291d0b5a89bd8ce84e1829af6a2}
+      \strng{authornamehash}{696dc57a62d2bd908b64212c0b1b9a77}
+      \strng{authorfullhash}{e0224291d0b5a89bd8ce84e1829af6a2}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.CV}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{arXiv}
+      \field{title}{YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors}
+      \field{volume}{abs/2207.02696}
+      \field{year}{2023}
+      \verb{eprint}
+      \verb 2207.02696
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2207.02696
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2207.02696
+      \endverb
+    \endentry
+    \entry{yu2021fitness}{article}{}
+      \name{author}{3}{}{%
+        {{hash=36c3a7c4b7df7f39ac811cd870a20dfa}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Hao},
+           giveni={H\bibinitperiod}}}%
+        {{hash=4244d3035af223a05554bdb0c6952b02}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Xiaoyu},
+           giveni={X\bibinitperiod}}}%
+        {{hash=7f716c207f29a9f09b9764f354497a91}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Hong},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{680af3925244b56944acc716b986149c}
+      \strng{fullhash}{76a5fe86bff5bf03f2fae323d7e0bdfb}
+      \strng{bibnamehash}{76a5fe86bff5bf03f2fae323d7e0bdfb}
+      \strng{authorbibnamehash}{76a5fe86bff5bf03f2fae323d7e0bdfb}
+      \strng{authornamehash}{680af3925244b56944acc716b986149c}
+      \strng{authorfullhash}{76a5fe86bff5bf03f2fae323d7e0bdfb}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Procedia Computer Science}
+      \field{title}{Real-time Feedback System for Fitness Training Based on Pose Estimation}
+      \field{volume}{179}
+      \field{year}{2021}
+      \field{pages}{302\bibrangedash 309}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1016/j.procs.2021.01.024
+      \endverb
+    \endentry
+    \entry{zhang2021mediapipe}{article}{}
+      \name{author}{3}{}{%
+        {{hash=b96e05ed0e1b08189597f7c933749b97}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Zhi},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=78aff445821e97e052549a5d4a0c7a1a}{%
+           family={Su},
+           familyi={S\bibinitperiod},
+           given={Yifan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e8c0010ab32e4255b70bd8d9fefdf5cd}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Qiang},
+           giveni={Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{fd8d560e86f80f8cad99db9c958e70ca}
+      \strng{fullhash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \strng{bibnamehash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \strng{authorbibnamehash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \strng{authornamehash}{fd8d560e86f80f8cad99db9c958e70ca}
+      \strng{authorfullhash}{511f3af3f064908698d9e78ecb9aa3aa}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Computer Vision Research}
+      \field{number}{2}
+      \field{title}{MediaPipe Pose for Motion Analysis: An Evaluation of Accuracy and Performance}
+      \field{volume}{14}
+      \field{year}{2021}
+      \field{pages}{157\bibrangedash 169}
+      \range{pages}{13}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
