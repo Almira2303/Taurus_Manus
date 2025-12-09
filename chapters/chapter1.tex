@@ -1,0 +1,146 @@
+
+\chapter{Introduction}
+
+\begin{refsection}
+
+The Introduction provides an overview of the study, highlighting the significance of the research, the problem being addressed, and the technological advancements that contribute to the proposed solution. This section outlines the rationale behind the study, emphasizing the importance of proper exercise form and the role of artificial intelligence in improving fitness training. 
+
+\section{Background of the Problem}
+
+Engaging in regular physical activity is fundamental to achieving and maintaining optimal health. Exercise not only helps with weight management but also plays a crucial role in reducing the risk of chronic diseases such as cardiovascular disease, type 2 diabetes, and certain cancers \cite{pedersen2015exercise}. Additionally, physical activity has been shown to improve mental health, reducing symptoms of anxiety and depression \cite{zhao2020recommended}. The Physical Activity Guidelines for Americans recommend that adults engage in at least 150 minutes of moderate-intensity exercise per week to achieve these health benefits \cite{schuch2016exercise}. 
+
+Home workouts have grown in popularity, especially during the COVID-19 pandemic. Calisthenics stands out for its accessibility, minimal equipment, and ability to build functional strength \cite{sherrington2017exercise}. Exercises such as push-ups, squats, and planks engage multiple muscle groups, enhancing stability and endurance across fitness levels.
+
+Performing exercises with incorrect form reduces workout effectiveness and significantly increases injury risk. Studies show that misalignment, poor posture, and improper movement patterns during squats and push-ups can lead to joint strain, muscle imbalances, and chronic pain \cite{gwinnutt2022effects}. Furthermore, research indicates that improper mechanics in high-impact bodyweight exercises can result in overuse injuries such as tendinitis, stress fractures, and ligament sprains \cite{nystoriak2018cardiovascular}. This highlights the need for effective real-time feedback systems to ensure users maintain correct exercise forms.
+
+A key challenge in home workouts is the absence of immediate feedback. Without trainers, individuals may unknowingly develop poor movement habits that hinder progress \cite{mooney2015analysis}. AI-based motion tracking offers a promising solution by providing real-time feedback on posture and biomechanics \cite{cheng2021pose}.
+
+Advancements in artificial intelligence (AI) and computer vision have transformed sports and fitness, enabling detailed analysis of human movement. Video-based motion analysis enhances performance through kinematic and postural tracking \cite{xiao2018simple}. Pose estimation tools have proven valuable in assessing form and preventing injuries \cite{guler2018densepose}.
+
+Recent developments in pose estimation have enabled real-time analysis of body movements, which is crucial for sports, rehabilitation, and exercise monitoring. These methods extract key skeletal points to assess posture accuracy and movement efficiency. Studies also highlight computer vision’s role in tracking dynamic body movements, particularly in automated fitness coaching \cite{escamilla2010biomechanical}.
+
+While AI-powered exercise tracking has shown promise in weightlifting and gym-based activities, calisthenics-specific AI solutions remain limited. Velocity-based training (VBT) systems and barbell tracking technologies have improved weightlifting efficiency, but analogous AI-driven feedback for bodyweight movements is less explored. Calisthenics requires distinct biomechanical tracking methods that are underrepresented in AI fitness research \cite{zhang2021mediapipe}.
+
+Real-time feedback significantly enhances motor learning in fitness and sports. For example, augmented feedback during training can immediately improve performance metrics such as jump height. Empirical studies demonstrate superior outcomes when athletes receive real-time feedback compared to internal cues or no feedback \cite{rahmati2022deep}. This underscores the value of integrating real-time feedback mechanisms into training protocols.
+
+Integrating AI into home fitness presents opportunities and challenges. AI-driven applications can provide personalized guidance and real-time feedback, enhancing the effectiveness of home training. However, current conversational AI tools provide general advice and do not deliver individualized coaching comparable to trained professionals \cite{keller2015jump}. This highlights the need for task-specific systems focused on precise movement analysis and actionable feedback.
+
+Wearable technology equipped with AI capabilities also supports injury prevention. Devices that monitor training metrics can provide real-time data to enable adjustments that reduce risk. Studies evaluating consumer-grade wearables indicate reliable tracking of performance metrics, offering cost-effective tools to monitor training intensity and technique \cite{rogers2024ai}.
+
+
+
+\section{Statement of the Problem}
+
+Despite the growing popularity of home-based calisthenic workouts, many individuals struggle to maintain proper exercise form due to the absence of real-time feedback and professional guidance. Incorrect form reduces workout effectiveness, increases injury risk, and may cause long-term postural imbalances. Existing AI-powered exercise tracking systems focus primarily on weightlifting and gym-based training, leaving a gap in calisthenics-specific solutions that provide automated form correction. Therefore, this study proposes an AI-powered real-time calisthenics form checker (C.A.L.I.) to deliver immediate, actionable feedback on bodyweight exercise technique.
+
+\section{Objectives of the Study}
+
+The Objectives of the Study section outlines the primary and specific goals that the research aims to achieve. It provides a clear direction for the study, ensuring that all aspects align with the problem statement and research questions. 
+    
+\subsection{General Objective}
+
+This study aims to develop C A. L I., an AI-powered real-time form checker that utilizes YOLOv8 for exercise recognition and MediaPipe Pose for movement analysis to provide instant feedback on calisthenic exercise form. The system seeks to improve workout efficiency, injury prevention, and exercise form adherence for individuals performing bodyweight exercises at home.
+
+ \pagebreak
+
+\subsection{Specific Objectives}
+
+To achieve this, the study aims to: 
+
+\begin{enumerate}
+    \item Develop an AI-powered real-time form correction system for calisthenic exercises using YOLOv8 and MediaPipe Pose.
+    \item Evaluate the performance of the YOLOv8 model in detecting and analyzing exercise form.
+     \item Evaluate the performance of the system in pose estimation through real-time feedback.
+
+\end{enumerate}
+   
+
+\section{Significance of the Study}
+
+\textbf{Beginners in Calisthenics and Home Workouts.} Provides accessible guidance to learn proper exercise form, prevent injuries, and build a strong calisthenics foundation. Real-time audio and visual feedback helps novices perform movements confidently and correctly.
+
+\textbf{Fitness Enthusiasts.} Enhances workout efficiency by promoting correct posture and technique during bodyweight exercises. Immediate feedback and corrective cues help maximize training outcomes.
+
+\textbf{Fitness Trainers \& Coaches.}  Supports remote monitoring and assessment of client form. Data-driven insights into common mistakes inform coaching strategies and targeted recommendations.
+
+
+\textbf{Researchers \& Academics in AI and Computer Vision.} Contributes to pose estimation, real-time AI fitness applications, and human motion tracking. Integrating computer vision–based detection and pose estimation in exercise tracking provides insights for future AI-driven fitness solutions.
+
+
+\textbf{AI Developers \& Software Engineers.} This study's findings offers guidance on optimizing models for real-time motion analysis. Techniques from C.A.L.I. are applicable to fitness, sports science, and rehabilitation.
+
+
+\textbf{Health and Wellness Industry.} This research promotes injury prevention and biomechanical efficiency  by encouraging correct exercise form. C.A.L.I. contributes to digital fitness innovations as a cost-effective, AI-driven alternative to traditional personal training.
+
+
+\textbf{Future Researchers in Fitness Technology.} The study provides methodology and model framework for AI-driven fitness coaching research, highlighting challenges and improvement opportunities in exercise tracking.
+
+\textbf{CSPC Researchers.}  Enables research in AI, computer vision, and sports science at Camarines Sur Polytechnic Colleges (CSPC) on AI-driven fitness applications.
+
+
+
+\section{Scope and Limitations of the Study}
+
+This study focuses on developing an AI-powered real-time exercise form checker designed to assist home workout practitioners performing push-ups, squats, and pull-ups. The scope encompasses: (1) development of the real-time form correction prototype; (2) evaluation of exercise recognition; and (3) assessment of pose estimation, angle-based form validation, and real-time feedback. These objectives ensure the system functions both as a visual analysis model and as a prototype capable of delivering immediate corrective guidance.
+
+The study is delimited to calisthenic bodyweight exercises captured by a single consumer-grade camera under typical indoor lighting conditions. It operates on 2D pose landmarks without force, EMG, or 3D motion capture. Performance may vary with lighting, camera angles, occlusions, and background clutter. The system does not personalize to individual biomechanics or prescribe training programs and is an assistive tool, not a replacement for professional coaching. Feedback quality depends on dataset diversity and label accuracy and may be less robust for rare or unconventional movements.
+
+\section{Project Dictionary}
+
+The Project Dictionary serves as a reference for key technical terms and concepts used throughout the study. It helps in clarifying definitions, ensuring consistency, and providing a deeper understanding of relevant terminologies for readers.
+
+\begin{itemize}
+    \item \textbf{AI-Powered Form Correction.} Artificial intelligence analyzes and provides feedback on a user's exercise posture and movements \cite{achermann2023velocity}. In this study, AI-powered form correction is essential for providing real-time feedback, ensuring users maintain proper posture, and reducing injury risks during calisthenic exercises. 
+
+
+    \item \textbf{Algorithm.} A set of rules or procedures a computer follows to perform calculations and problem-solving tasks. This study uses algorithms to process exercise data, detect movements, and assess form accuracy for real-time correction.
+
+
+    \item \textbf{Calisthenics.} A type of exercise that uses body weight for resistance, including movements such as push-ups, squats, and pull-ups \cite{ieeexplore2024ai}.  In this study, calisthenics is the primary focus, as the system is designed to analyze and correct bodyweight exercises.
+
+
+    \item \textbf{CNN (Convolutional Neural Network).} A deep learning model commonly used in image recognition and classification tasks, particularly in analyzing exercise form. \cite{springer2023cnn} This study uses CNNs to analyze visual input from users' exercise movements and determine correct or incorrect posture.
+
+
+    \item \textbf{Computer Vision.} A field of artificial intelligence that enables computers to interpret and analyze visual data from images or videos. In this study, computer vision is a key component, allowing the system to detect, track, and analyze human movement for exercise form correction.
+
+
+    \item \textbf{Dataset.} A structured data collection that trains machine learning models for recognizing and analyzing exercise movements.  This study uses datasets to train AI models to detect correct and incorrect exercise forms, improving accuracy over time.
+
+
+    \item \textbf{Deep Learning.} A subset of machine learning involving neural networks with multiple layers for processing complex data patterns. In this study, deep learning enhances the system’s ability to accurately identify exercise movements and provide form corrections.
+
+
+    \item \textbf{Exercise Form.} The correct posture and movement patterns followed when performing a specific physical exercise to maximize effectiveness and prevent injury \cite{springer2024biomech}.  In this study, monitoring and correcting exercise form is the primary goal, ensuring users perform calisthenic movements safely and effectively.
+
+
+    \item \textbf{Feedback System.} The mechanism in C A. L I.that provides real-time visual and audio cues to help users correct their exercise form.  In this study, the feedback system is critical for delivering real-time suggestions and corrections to improve users' workout performance.
+
+
+    \item \textbf{Machine Learning.} A branch of artificial intelligence where computers learn from data and improve performance without explicit programming. In this study, machine learning techniques help the system improve form detection accuracy by learning from user data.
+
+    \item \textbf{MediaPipe Pose.} A real-time pose estimation framework that detects key skeletal points in human movement, used in CA. L I.for tracking exercise form \cite{ijraset2024accurate}. MediaPipe Pose is a crucial tool for detecting body joint positions and assessing movement accuracy in this study.
+
+
+    \item \textbf{Object Detection.} The process of identifying and classifying objects within an image or video, used in C A. L I.to recognize different calisthenic exercises. The system employs object detection to distinguish calisthenic movements and monitor exercise performance.
+
+
+    \item \textbf{Pose Estimation.} A technique in computer vision used to determine the positions of key body joints in an image or video \cite{ieeexplore2023advancements}. In this study, pose estimation is essential for analyzing user posture and detecting deviations from correct exercise form.
+
+
+    \item \textbf{Real-Time Processing.} The ability of a system to process and analyze data instantly, allowing C A. L I. to provide immediate exercise feedback. In this study, real-time processing is critical for ensuring users receive instant corrections during workouts, helping them adjust quickly.
+
+    \item \textbf{User Experience (UX).} The overall user experience when interacting with C A. L I., including ease of use, accuracy of feedback, and effectiveness in exercise improvement. In this study, UX is significant in ensuring the system is intuitive, effective, and engaging for users of all fitness levels.
+
+    \item \textbf{YOLOv8 (You Only Look Once, Version 8).} A deep learning object detection model used in C A. L I. to classify and recognize different calisthenic exercises \cite{ceur2023yolov8sports}.  In this study, YOLOv8 is essential for accurately detecting and classifying different exercise movements in real time.
+    
+   
+
+\end{itemize}
+
+%=======================================================%
+%%%%% Do not delete this part %%%%%%
+\clearpage
+
+\printbibliography[heading=subbibintoc, title={\centering Notes}]
+\end{refsection}

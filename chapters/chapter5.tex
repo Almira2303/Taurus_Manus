@@ -1,0 +1,185 @@
+
+\chapter{SUMMARY OF FINDINGS, CONCLUSION, AND RECOMMENDATIONS}
+\begin{refsection}
+
+
+\section{Summary}
+
+This study developed C.A.L.I., an artificial intelligence-powered real-time form checker designed to analyze and provide immediate feedback on calisthenic exercise performance. The system was constructed using YOLOv8 for exercise detection and MediaPipe Pose for skeletal landmark extraction and posture analysis. Through a constructive research approach, the study integrated these computer vision and pose estimation technologies into a unified pipeline capable of monitoring users performing bodyweight exercises such as push-ups, squats, and pull-ups in real-time.
+
+The research was guided by three specific objectives: (1) to develop an AI-powered real-time form correction system for calisthenic exercises using YOLOv8 and MediaPipe Pose; (2) to evaluate the performance of the YOLOv8 model in detecting and analyzing exercise form; and (3) to evaluate the performance of the system in pose estimation through real-time feedback. The study was framed within the context of home fitness, where individuals lack access to professional guidance and real-time corrective instruction during exercise execution.
+
+Methodologically, the study adopted a constructive research design centered on building a novel software artifact that addressed the identified problem of inadequate real-time feedback in home-based calisthenic training. The research proceeded through four primary phases: data collection and preprocessing, model training and validation, system development and integration, and comprehensive performance evaluation.
+
+During data collection, the study compiled a dataset of 34 exercise recordings consisting of 17 push-up videos, 3 pull-up videos, and 14 squat videos captured from three male participants across heterogeneous environments including dim indoor settings, outdoor scenes, and rural locations. Frames extracted from these recordings were annotated using a cloud-based platform and organized into training, validation, and testing subsets conforming to YOLO format conventions. This deliberate inclusion of environmental diversity, including variable lighting and cluttered backgrounds, strengthened the dataset's representativeness for real-world deployment scenarios.
+
+The YOLOv8 model was fine-tuned using the Ultralytics framework over 50 epochs at a 640-pixel input resolution. Transfer learning from pretrained weights accelerated convergence, and automated validation after each epoch produced precision, recall, and mean average precision metrics that guided iterative refinement. The MediaPipe Pose module employed a two-stage pipeline consisting of a detector model and a landmark model, which processed RGB frames to estimate 33 body landmarks in both two-dimensional and three-dimensional space.
+
+The system development phase consolidated the trained detection model, pose estimation framework, and rule-based coaching engine into a unified C.A.L.I. pipeline implemented in Streamlit. This integration created a cohesive workflow that captured live video input, performed YOLOv8 inference to detect exercise type, extracted skeletal landmarks within detected regions of interest, computed joint angles, and generated real-time visual and audio feedback through rule-based evaluation against predefined biomechanical thresholds.
+
+System performance evaluation employed quantitative metrics including detection accuracy, precision, recall, F1-score, mean average precision, percentage of correct keypoints, root mean square error, frames per second, and response latency. Testing was conducted through repeated trials of selected calisthenic exercises, with each exercise tested in ten separate trials followed by ten additional mixed trials incorporating all three movement types.
+
+The findings demonstrated that the YOLOv8 detection model achieved an overall accuracy of 89.18 percent, with precision at 99.91 percent and recall at 88.66 percent. Mean average precision reached 88.64 percent, indicating robust exercise detection capabilities. The MediaPipe Pose estimation module attained a percentage of correct keypoints of 91.21 percent with an average landmark error of 0.114 and average visibility of 88.64 percent, confirming accurate skeletal tracking.
+
+Exercise-specific accuracy results revealed that squat recognition achieved the highest performance at 95.56 percent accuracy with a 4.44 percent error rate, followed by pull-up detection at 94.12 percent accuracy with a 5.88 percent error rate, and push-up detection at 90.59 percent accuracy with a 9.41 percent error rate. Mixed exercise trials yielded the lowest accuracy at 80.79 percent with a 19.21 percent error rate, highlighting challenges when handling multiple exercise types within a single session. Overall system accuracy across all exercise types reached 88.06 percent.
+
+The system maintained real-time performance with an average latency of 95.19 milliseconds and a 95th percentile latency of 140.02 milliseconds, ensuring near-instantaneous feedback delivery. Average processing rates reached 11.43 frames per second, with maximum rates attaining 13.24 frames per second, confirming the system's capability to operate efficiently on standard edge devices without requiring specialized hardware.
+
+These results collectively demonstrated that C.A.L.I. successfully achieved its intended objectives of developing an AI-powered real-time exercise monitoring system capable of providing immediate corrective feedback during calisthenic training.
+
+\section{Principal Conclusions}
+
+\subsection{Objective 1: Development of AI-Powered Form Correction System}
+
+The study successfully developed an AI-powered real-time form correction system for calisthenic exercises that integrated YOLOv8 for exercise recognition and MediaPipe Pose for movement analysis. The constructed system demonstrated that modern deep learning architectures and pose estimation frameworks can be effectively combined to create a cohesive pipeline capable of simultaneously detecting exercise type and analyzing user posture. Through the systematic integration of object detection, skeletal landmark extraction, rule-based biomechanical evaluation, and real-time feedback generation, the system translated theoretical computer vision principles into a functional artifact suitable for home fitness applications.
+The achievement of this objective is evidenced by the successful implementation of a complete real-time processing pipeline that captured live video, performed inference across multiple models, computed geometric relationships between body landmarks, evaluated form according to predefined rules, and delivered corrective guidance through visual and auditory channels. The system's ability to operate at real-time speeds with minimal latency confirmed the technical feasibility of deploying such integrated systems on accessible consumer devices.
+Furthermore, the system's performance across diverse exercise types demonstrated its adaptability to different biomechanical patterns. The consistent achievement of form accuracy scores above 90 percent for individual exercise modalities indicated that the system reliably distinguished between correct and incorrect movement patterns. This adaptability, combined with the system's lightweight computational requirements, validated that AI-driven form correction is operationally feasible for home-based fitness environments where professional instruction is unavailable.
+
+\subsection{Objective 2: Evaluation of YOLOv8 Performance in Exercise Detection}
+
+The YOLOv8 model demonstrated robust performance in detecting and classifying calisthenic exercises, achieving a mean detection accuracy of 89.18 percent across all evaluated sessions. The exceptionally high precision of 99.91 percent indicated that when the model reported detecting an exercise, it was virtually certain to be correct, resulting in minimal false positive detections that could confuse users with incorrect feedback. This high specificity is particularly valuable in fitness applications where false alarms may undermine user confidence in the system's assessments.
+
+While the recall of 88.66 percent indicated that the system occasionally missed actual exercise instances, this performance represented an acceptable balance between exhaustive detection and operational efficiency for the fitness domain. The mean average precision of 88.64 percent across varying intersection-over-union thresholds confirmed that YOLOv8 provided consistent localization accuracy, ensuring that detected exercises were properly positioned within video frames for subsequent pose estimation analysis.
+
+Exercise-specific evaluation revealed that YOLOv8 exhibited class-dependent performance variation. Squats achieved the highest detection accuracy at 94.9 percent, likely attributable to their distinctive lower-body motion patterns and stable body orientation. Pull-ups achieved 73.9 percent accuracy, suggesting that the limited training examples for this exercise class constrained the model's generalization capability. Push-ups achieved intermediate performance at approximately 90 percent accuracy. This variation underscored the importance of balanced training datasets and the potential for performance improvement through expanded pull-up specimen collection.
+
+The F1-score of 0.933 balanced precision and recall into a unified performance metric, indicating that YOLOv8 maintained equilibrium between avoiding false alarms and detecting legitimate exercise instances. These findings collectively demonstrated that YOLOv8 is a technically appropriate and empirically validated model for real-time calisthenic exercise detection, though with recognized sensitivity to training data class balance and environmental conditions.
+
+\subsection{Objective 3: Evaluation of System Performance in Pose Estimation Through Real-Time Feedback}
+
+The MediaPipe Pose estimation module achieved a percentage of correct keypoints of 91.21 percent, indicating that skeletal landmarks were consistently localized within acceptable spatial proximity to ground truth positions. This high PCK value confirmed that the system accurately captured body joint positions, which served as the foundation for downstream rule-based form evaluation. The average landmark error of 0.114 demonstrated that detected keypoint positions deviated minimally from expected anatomical positions, while the average visibility score of 88.64 percent indicated that joints remained sufficiently visible for consistent analysis across the majority of exercise sequences.
+
+The system's real-time performance metrics validated its suitability for immediate feedback delivery. The average response latency of 95.19 milliseconds ensured that corrective guidance reached users with minimal delay between error detection and feedback generation, enabling users to associate corrections directly with movement mistakes and facilitate motor learning. This responsiveness fell well within the target threshold of under 500 milliseconds for real-time interactive systems and represented performance suitable for preventing reinforcement of incorrect movement patterns.
+
+Frame processing rates averaging 11.43 frames per second provided temporal resolution sufficient to capture the dynamics of calisthenic movements. Although below the often-cited 30 frames per second benchmark for video applications, this rate proved adequate for detecting postural deviations and generating timely corrective feedback. The maximum frame rates reaching 13.24 frames per second demonstrated headroom for processing improvements without fundamental system redesign.
+
+Exercise-specific feedback precision varied across movement types. Squats and pull-ups demonstrated superior form accuracy at 95.56 percent and 94.12 percent respectively, reflecting the distinctive kinematic patterns of these movements that facilitated accurate pose tracking. Push-ups achieved 90.59 percent accuracy, while mixed exercise scenarios yielded lower performance at 80.79 percent, indicating that the system's pose estimation capabilities remained most robust when focused on single exercise types rather than rapid transitions between different movement modalities.
+
+The rule-based feedback engine successfully translated pose estimation outputs into meaningful corrective guidance. By comparing computed joint angles against predefined biomechanical thresholds, the system identified form deviations and generated targeted feedback messages. This approach provided interpretability and efficiency, enabling the system to deliver actionable guidance aligned with exercise-specific biomechanical requirements.
+
+\section{Interpretation of Findings}
+
+The successful integration of YOLOv8 and MediaPipe Pose demonstrated that combining object detection with pose estimation produces more comprehensive and efficient exercise analysis than either technology employed independently. This finding aligns with prior research establishing that hybrid detection-pose estimation pipelines enhance both recognition precision and movement interpretation. The division of labor between these models with YOLOv8 providing rapid exercise classification and MediaPipe Pose supplying fine-grained skeletal analysis created a synergistic system architecture that balanced speed with accuracy.
+
+The detection accuracy patterns across exercise types reflect the interplay between training data representation and biomechanical distinctiveness. Squats achieved superior performance owing to their symmetrical, full-body motion patterns and abundant training examples, whereas pull-ups suffered from limited training data despite their distinctive vertical kinematics. This finding underscores the importance of balanced datasets in machine learning applications and suggests that performance improvements are readily achievable through additional data collection.
+
+The mixed exercise scenarios, which produced the lowest accuracy at 80.79 percent, revealed challenges inherent in handling rapid transitions between different movement types. The system's performance degradation when processing exercise sequences that alternated between push-ups, pull-ups, and squats likely stemmed from temporal discontinuities in both the detection model's classification confidence and the pose estimation module's joint tracking consistency. These findings are consistent with literature on activity recognition systems, which typically demonstrate reduced performance when handling dynamic class transitions.
+The high precision combined with lower recall in YOLOv8 detection indicates that the system prioritizes false negative mitigation over false positive reduction. This precision-dominated regime reflects conservative detection thresholds that suppress borderline detections to maintain specificity. While this configuration minimizes disruptive false alarms that could undermine user confidence, it does occasionally miss valid exercise instances. This trade-off represents an appropriate choice for fitness applications where false positives constitute a greater usability threat than occasional missed detections.
+
+Real-time performance findings validate that lightweight, edge-optimized models can achieve practical deployment on consumer-grade hardware. The sustained 11+ frames per second processing rate on CPU-bound execution demonstrates that specialized GPU acceleration, while beneficial, is not mandatory for acceptable real-time operation. This finding expands accessibility by enabling deployment on smartphones, tablets, and conventional laptops without requiring expensive computational infrastructure.
+
+\section{Implications of Findings}
+
+The demonstrated capabilities of C.A.L.I. carry significant implications for the accessibility and democratization of fitness coaching. By providing real-time, automated exercise form assessment without requiring human trainer intervention, the system removes economic and logistical barriers that constrain home fitness practitioners' access to professional guidance. This democratization has particular relevance for individuals in resource-limited settings or those with scheduling constraints that preclude traditional personal training arrangements.
+The system's performance results suggest that AI-driven motion analysis can extend beyond fitness into adjacent domains such as physical rehabilitation, occupational therapy, and sports performance enhancement. The principles embodied in C.A.L.I. real-time movement capture, biomechanical analysis, and immediate corrective feedback generalize to any application requiring form verification or motor skill refinement.
+The integration methodology employed in this study provides a reusable framework for future fitness technology development. Practitioners seeking to build exercise monitoring systems can adopt the two-stage detection-pose estimation architecture validated in this research, adapting it to domain-specific requirements while leveraging the high-performance characteristics demonstrated herein.
+The findings regarding dataset diversity and its impact on model robustness inform best practices for similar computer vision applications. The deliberate inclusion of variable lighting and environmental clutter strengthened model generalization, suggesting that training data curation should prioritize environmental diversity alongside movement variability.
+
+\section{Limitations of Findings}
+
+Several limitations circumscribe the scope and generalizability of this study's findings. The dataset comprised only 34 exercise recordings from three male participants, representing a limited population sample with homogeneous demographics. This restricted participant pool constrains the study's ability to demonstrate generalization across diverse body types, genders, ages, and fitness levels. The system's performance on individuals with substantially different anthropometric proportions remains unestablished.
+
+The training data encompassed primarily front-facing and side-angle camera perspectives. The system's performance when exposed to oblique angles, overhead positioning, or other unconventional camera placements remains unverified. This camera angle limitation restricts real-world deployment scenarios where users might exercise in varied spatial configurations.
+The dataset imbalance, particularly the scarcity of pull-up examples relative to push-ups and squats, introduced class-specific performance variation that likely understates the system's potential capability for this exercise modality. The 3 pull-up videos compared to 17 push-up videos and 14 squat videos created training data imbalance that constrained YOLOv8's generalization for this underrepresented class.
+
+Evaluation was conducted exclusively under controlled or lightly occluded testing conditions. The system's performance in scenarios involving significant occlusion, rapid motion transitions, or complex backgrounds requires further validation. The study did not systematically vary environmental conditions such as extreme lighting variations or cluttered domestic settings to stress-test system robustness.
+
+The rule-based biomechanical evaluation thresholds were established through manual tuning based on visual inspection rather than through systematic calibration against ground truth biomechanical measurements. While pragmatically appropriate for a thesis-scale project, these heuristic thresholds lack the empirical grounding that would derive from extensive anatomical validation studies.
+The system operates at 11+ frames per second, below the 30 frames per second benchmark often cited for smooth video processing. While adequate for exercise form assessment, this frame rate may prove insufficient for detecting extremely rapid movements or capturing subtle postural variations in high-speed exercises.
+
+Testing involved only three calisthenic exercises push-ups, squats, and pull-ups. The system's capability for detecting and analyzing other bodyweight movements remains unexplored. Generalization to exercises beyond this limited set cannot be assumed without explicit evaluation.
+
+The study did not incorporate longitudinal testing to assess whether users improve their form adherence with extended system exposure, nor did it measure whether the system's feedback successfully translates into objective improvements in exercise performance or injury prevention over time.
+
+\section{Summary of Limitations}
+
+The study's findings are delimited by restricted demographic representation, insufficient camera angle variation, class-imbalanced training data, idealized evaluation scenarios, heuristic parameter calibration, frame rate limitations, narrow exercise coverage, and temporal validation gaps. These methodological constraints appropriately frame the current evidence base and establish clear priorities for future research directions.
+
+\section{Recommendations}
+
+\subsection{Dataset expansion and diversification}
+
+Future research should prioritize expanding the training dataset to encompass a substantially larger and more diverse participant population, including varied ages, body types, genders, and fitness levels. This demographic diversity will enhance model generalization across heterogeneous user populations and validate system performance for individuals whose anthropometric characteristics diverge from the limited population represented in the current study.
+
+Additional calisthenics exercises should be incorporated into the dataset, including variations such as planks, lunges, burpees, and advanced movement progressions. This expansion will enable the system to recognize a broader repertoire of bodyweight exercises and position C.A.L.I. as a comprehensive fitness monitoring platform rather than a single-exercise tool.
+
+Dataset collection should systematically vary camera angles, including overhead perspectives, oblique angles, and unconventional positioning to stress-test the system's robustness across diverse deployment scenarios. This camera angle diversity will establish performance baselines under real-world conditions where users may exercise in varied spatial configurations.
+
+Environmental conditions such as extreme lighting variations, cluttered backgrounds, and adverse weather in outdoor settings should be deliberately represented in training data. This environmental diversity will validate the system's robustness and inform deployment recommendations regarding acceptable operating conditions.
+
+Class balancing techniques should be implemented to address the current training data imbalance. Strategies such as targeted data augmentation for underrepresented exercise classes, synthetic data generation, or class-weighting during model training may improve pull-up detection performance and create more balanced exercise recognition across all modalities.
+
+\subsection{Model architecture optimization}
+
+The current YOLOv8n variant uses a lightweight architecture appropriate for edge deployment. Future development should evaluate whether larger YOLOv8 variants (medium or large) could achieve improved accuracy if deployed on devices with expanded computational capacity, clarifying the accuracy-efficiency trade-off curve.
+
+Systematic hyperparameter tuning using methods such as grid search or Bayesian optimization should replace the current manual parameter adjustment approach. Documented hyperparameter exploration will establish optimal detection confidence thresholds, non-maximum suppression parameters, and pose smoothing window sizes to maximize overall system performance.
+
+Alternative pose estimation frameworks such as BlazePose or OpenPose should be evaluated to determine whether different architectural choices might achieve superior performance for calisthenics-specific movements. Comparative evaluation will clarify whether MediaPipe Pose represents the optimal choice or whether domain-adapted alternatives warrant consideration.
+
+Three-dimensional pose estimation capabilities should be expanded beyond the current depth estimation limitations. Integration of depth sensing technologies or multi-camera systems could enhance pose reconstruction, particularly for exercises involving complex three-dimensional movements or rapid body rotations.
+
+\subsection{Biomechanical threshold calibration}
+
+Future work should establish empirically-grounded biomechanical evaluation thresholds through systematic validation against ground truth measurements obtained from professional fitness trainers or biomechanics specialists. This calibration will replace the current heuristic approach with evidence-based standards that account for gender-specific biomechanics, age-related movement variations, and fitness-level-appropriate progressions.
+
+Skill-level adaptivity should be expanded beyond the current three-level system (beginner, intermediate, advanced) to enable finer-grained difficulty progression. Machine learning approaches could personalize thresholds based on individual user performance data, creating customized coaching that evolves with user capability.
+
+Movement phase-specific evaluation should be refined to distinguish between different phases of exercises (e.g., descent, bottom position, and ascent for squats) and apply exercise-phase-specific biomechanical rules. This temporal sophistication will enable more precise form assessment aligned with exercise-specific movement patterns.
+
+\subsection{Cross-platform deployment}
+
+The system should be optimized for deployment across diverse platforms including web applications, iOS, Android, and desktop environments. Cross-platform compatibility will maximize accessibility and enable users to access C.A.L.I. through their preferred devices.
+
+Integration with popular fitness applications and wearable device ecosystems would enhance C.A.L.I.'s utility within existing user workflows. API development enabling data synchronization with fitness tracking platforms would position C.A.L.I. as a complementary tool within broader digital health ecosystems.
+
+Enhanced user experience features including personalized progress tracking, performance analytics, gamification elements, and social sharing capabilities should be developed. These features will increase user engagement and provide motivation for sustained physical activity.
+
+Voice-assisted guidance should be expanded to support multiple languages, accommodating diverse user populations and enhancing accessibility for users with visual impairments. Multilingual support will broaden the system's potential market reach.
+
+\subsection{Advanced feedback mechanisms}
+
+Machine learning-based feedback personalization should evolve beyond rule-based systems to enable dynamic adaptation of feedback messaging, intensity, and frequency based on individual user preferences and learning patterns. Reinforcement learning approaches could optimize feedback delivery to maximize user engagement and form improvement.
+
+Integration of augmented reality visualization could overlay anatomically-correct movement templates on the user's video feed, providing visual guidance that supplements textual and auditory cues. AR visualization would create more intuitive and visually-engaging coaching experiences.
+
+Real-time form score visualization should be expanded to provide quantitative metrics enabling users to track form improvement over time. Performance trending dashboards would give users objective evidence of progress and motivation for continued training.
+
+\subsection{Longitudinal validation}
+
+Extensive longitudinal studies should be conducted to evaluate whether users who train with C.A.L.I. demonstrate objective improvements in exercise performance, form consistency, and injury prevention compared to control groups training without AI-assisted feedback. Clinical outcome validation will establish the system's practical effectiveness beyond its technical capabilities.
+Prospective research should investigate whether C.A.L.I. reduces exercise-related injuries in home fitness populations compared to self-guided training without feedback. Injury rate monitoring would validate the system's injury prevention proposition and establish its clinical value.
+
+User satisfaction and engagement studies should characterize how system feedback precision, latency, and modality (visual, auditory, textual) influence sustained adherence and form improvement. Qualitative user feedback combined with quantitative engagement metrics will inform user experience refinement.
+
+Comparative effectiveness research should position C.A.L.I. against existing fitness coaching modalities including personal trainer instruction, fitness video coaching, and peer-based guidance. This comparative analysis will establish C.A.L.I.'s competitive positioning and identify scenarios where it provides superior outcomes.
+
+\subsection{Integration with professional practice}
+
+Development of trainer-facing interfaces would enable fitness professionals to monitor client form remotely, access aggregated performance analytics, and refine coaching protocols based on objective form assessment data. This integration would position C.A.L.I. as a trainer-supporting tool rather than solely a consumer application.
+
+Integration with physical rehabilitation workflows would enable healthcare professionals to prescribe and monitor therapeutic exercises with objective form verification. Clinical validation in rehabilitation contexts could expand C.A.L.I.'s applicability beyond recreational fitness into therapeutic domains.
+
+\section{Recommendations Summary}
+
+The recommendations span multiple dimensions: dataset expansion and diversification, model architecture optimization, empirically-grounded biomechanical calibration, cross-platform deployment, advanced feedback mechanisms, longitudinal validation, and integration with professional practice. Collectively, these recommendations outline a development trajectory that would mature C.A.L.I. from a functional prototype into a comprehensive, evidence-based fitness coaching system suitable for diverse populations and deployment contexts.
+
+\section{Conclusion}
+
+This study successfully developed C.A.L.I., an AI-powered real-time calisthenics form checker that integrates YOLOv8 for exercise detection and MediaPipe Pose for pose estimation to provide immediate feedback on exercise form. Through a constructive research approach, the system was built as a functional artifact embodying computer vision and pose estimation principles applied to home fitness training.
+
+The research achieved its three specified objectives: developing an integrated AI-powered form correction system, evaluating YOLOv8 performance in exercise detection, and assessing system effectiveness in providing real-time pose-based feedback. Performance evaluation demonstrated overall system accuracy of 88.06 percent across all exercise modalities, with exercise-specific accuracy ranging from 80.79 percent in mixed scenarios to 95.56 percent for squats. Real-time processing sustained latencies under 150 milliseconds at the 95th percentile and frame rates exceeding 11 frames per second, confirming practical feasibility of real-time deployment.
+
+The findings validate that modern deep learning and computer vision technologies can be effectively combined to create accessible, accurate, and responsive exercise monitoring systems suitable for home fitness environments. The system's demonstrated capability to detect calisthenic exercises and provide real-time postural feedback addresses the identified problem of inadequate corrective guidance in self-directed training scenarios.
+
+Beyond its immediate fitness application, C.A.L.I. contributes to broader domains including physical rehabilitation, sports performance enhancement, and occupational therapy. The integrated architecture and validation methodology provide reusable frameworks for future fitness technology development and establish foundation concepts for AI-driven motion analysis.
+While current limitations regarding participant demographics, training data balance, camera angle coverage, and longitudinal validation warrant acknowledgment, the study establishes proof-of-concept for AI-powered exercise form assessment. Future research addressing these limitations through dataset expansion, diverse participant inclusion, extended camera angle coverage, and clinical outcomes validation will mature the system into a comprehensive, evidence-based tool.
+
+The integration of artificial intelligence into home fitness represents a significant frontier in digital health innovation. By providing accessible, objective, and immediate corrective feedback, systems like C.A.L.I. democratize access to professional-grade coaching and remove barriers that have historically constrained self-directed training effectiveness. As these systems mature through continued research and development, they will likely become integral components of digital fitness ecosystems, supporting millions of individuals in achieving safe and effective exercise performance.
+
+%=======================================================%
+%%%%% Do not delete this part %%%%%%
+\clearpage
+
+\printbibliography[heading=subbibintoc, title={\centering Notes}]
+\end{refsection}

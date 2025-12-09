@@ -1,0 +1,343 @@
+
+\chapter{Methodology}
+\begin{refsection}
+
+This chapter describes the methodology used to design, construct, and evaluate C.A.L.I., a real-time calisthenics form-checking system. Because the project aims to build a functioning software artifact rather than test an isolated hypothesis, a constructive research design was followed. This approach is appropriate when the goal is to address a practical problem in this case, the lack of accessible and accurate real-time feedback for individuals performing bodyweight exercises by creating a computational solution grounded in established computer vision methods.
+
+The chapter presents the major stages of the development process: system architecture formulation; dataset preparation; model training; prototype implementation; and performance evaluation. It also describes computational techniques integrated into the system, such as YOLOv8 for exercise detection and MediaPipe Pose for landmark extraction. Each methodological decision is positioned within the constructive research framework, emphasizing creation, refinement, and validation of a functional artifact that contributes practical utility and theoretical insight into computer vision–assisted exercise analysis \cite{lukka2003constructive}.
+
+\section{Research Design}
+
+\subsection{Constructive Research Approach}
+Lukka \cite{lukka2003constructive} characterizes constructive research as an approach that generates new, purposeful artifacts to solve real-world problems, particularly within design-oriented and technology-driven fields. Rather than focusing on hypothesis testing or observational analysis, the method emphasizes the iterative creation, implementation, and evaluation of a solution, supported by theoretical principles relevant to the domain. The strength of this approach lies in its ability to produce innovations that are simultaneously grounded in theory and applicable in practice.
+
+In this study, the constructive approach is operationalized through the development of C.A.L.I., a real-time, AI-assisted calisthenics form correction system. The process began with identifying the practical issue of suboptimal exercise execution in self-guided or home-based fitness settings. From there, the study constructed an integrated computer vision solution combining YOLOv8 for exercise recognition, MediaPipe Pose for landmark tracking, and a rule-based angle evaluation engine for form assessment. The artifact was not built to test an existing theory; instead, it embodies theoretical concepts from pose estimation, human-computer interaction, and movement analysis to create a system that can offer immediate corrective feedback. Through iterative refinement and evaluation, the prototype demonstrates how these theoretical principles can be applied to produce a functional and innovative tool.
+
+\subsection{Research Workflow}
+As shown in Figure \ref{fig:research-workflow}, the complete research workflow highlights sequential stages of problem identification, conceptual model and architecture formulation, prototype construction, experimental evaluation, and validation against research objectives. The diagram conveys the iterative nature of development, demonstrating how each stage informs and supports the next in creating a functional system.
+
+
+
+\section{Theorems, Algorithms, and Mathematical Models}
+
+This study utilized advanced deep learning and computer vision techniques, specifically integrating the YOLOv8 algorithm for real-time exercise detection and MediaPipe Pose for human pose estimation. These components identified calisthenic exercises, tracked the user's body movements, and evaluated exercise form. Additionally, The system applied a rule-based Pose Evaluation, comparing joint angles to reference thresholds.
+
+\subsection{YOLOv8 – Object Detection Algorithm}
+
+YOLOv8 (You Only Look Once, version 8) was a cutting-edge real-time object detection algorithm that classified and detected objects within an image or video by predicting bounding boxes and class probabilities simultaneously. YOLOv8 framed this task as a regression problem, outputting both location and class of detected objects in a single evaluation. In this study, YOLOv8 was employed to identify and classify calisthenic exercises from video input.
+
+The YOLOv8 model used a convolutional neural network (CNN) that processed the image and predicted the object's bounding box coordinates, as well as the confidence of detection for a given class. The loss function for YOLOv8 was given by:
+
+
+\begin{equation}
+L = \lambda_{box}L_{box} + \lambda_{cls}L_{cls} + \lambda_{obj}L_{obj}
+\end{equation}
+
+where:
+
+\begin{itemize}
+    \item $L_{box}$ represented the bounding box loss, which penalized inaccuracies in object localization.
+    \item $L_{cls}$ was the classification loss, which penalized errors in class prediction.
+    \item $L_{obj}$ referred to the objectness loss, which assessed how well the model detected the presence of objects.
+\end{itemize}
+
+This implementation was based on the open-source Ultralytics YOLOv8 framework\cite{jocher2023yolov8}.
+
+\subsection{MediaPipe Pose – Skeletal Landmark Extraction}
+
+MediaPipe Pose utilized the BlazePose model to detect key skeletal landmarks of the human body from video frames. This model tracked 33 body keypoints in both 2D and 3D space, allowing for detailed pose estimation \cite{lugaresi2019mediapipe}.
+
+The Euclidean distance formula was applied to measure the accuracy of the skeletal landmarks in relation to a reference pose. The distance between two keypoints $(x_i, y_i)$ and $(x_j, y_j)$ in the frame was computed as:
+
+\begin{equation}
+d = \sqrt{(x_i - x_j)^2 + (y_i - y_j)^2}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $x_i$, $y_i$ were the coordinates of the first keypoint.
+    \item $x_j$, $y_j$ were the coordinates of the second keypoint.
+    \item $d$ was the distance between the two keypoints.
+\end{itemize}
+
+
+\subsection{Rule-Based Pose Evaluation}
+
+To evaluate the accuracy of exercise form, the system implements a rule-based or heuristic approach that assesses posture correctness through joint-angle analysis rather than vector similarity. This method defines acceptable biomechanical limits for each exercise and classifies user poses as correct or incorrect according to angular deviation thresholds \cite{huang2022squat,iqbal2023yogapose}.
+
+For each relevant joint $i$ (e.g., elbow, knee, or hip), the system calculates the joint angle using three body landmarks $p_1, p_2,$ and $p_3$:
+\[
+\theta_i = \arccos\!\left(\frac{(p_1 - p_2)\!\cdot\!(p_3 - p_2)}{\|p_1 - p_2\|\|p_3 - p_2\|}\right)
+\]
+
+A user’s form is considered correct when
+\[
+|\theta_i - \theta_{ref,i}| < \delta_i
+\]
+where $\delta_i$ is a tolerance threshold (e.g., $\pm10^\circ$ for squats, $\pm8^\circ$ for push-ups) \cite{huang2022squat,rahmati2022deep}. If this condition is violated, the frame is flagged and corrective feedback is provided.
+
+This rule-based formulation aligns with biomechanics principles, ensuring interpretable and efficient posture assessment \cite{iqbal2023yogapose,rahmati2022deep}.
+
+
+\section{Materials and Tools}
+
+This section outlined the hardware, software, and statistical tools used in the development, testing, 
+and evaluation of the system. The system's effectiveness and performance depended on various tools, 
+including machine learning libraries, computer vision techniques, and real-time feedback mechanisms. 
+The materials listed below were used for system development, data processing, and evaluation.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{6pt}
+\caption{Recommended System Configuration}
+\label{tab:system-components}
+\begin{tabular}{p{3.5cm}p{10.5cm}}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+\textbf{Hardware} &
+CPU: Intel i5 or Apple M-series (or higher) \\
+& RAM: 8 GB minimum \\
+& Storage: 256 GB SSD minimum \\
+& GPU: NVIDIA GTX/RTX series or equivalent \\
+& Camera: HD webcam \\
+\midrule
+\textbf{Development Environment} & Visual Studio Code \\
+\midrule
+\textbf{Programming Language} & Python 3.8 or higher \\
+\midrule
+\textbf{Libraries \& Tools} &
+Deep Learning: PyTorch, TensorFlow \\
+& Computer Vision: OpenCV, MediaPipe \\
+& Pose Estimation: MediaPipe Pose \\
+& Object Detection: YOLOv8 \\
+& Audio Feedback: pyttsx3 \\
+& Annotation: Roboflow \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Instrument}
+
+To facilitate data gathering, training, and evaluation, the study used a labeled image-frame dataset in YOLO format derived from video recordings of calisthenic exercises. The dataset was organized into training, validation, and testing subsets with four exercise classes: pull-up, push-up, squat, and stand. Each frame was paired with a corresponding label file containing bounding box coordinates and class identifiers, serving as the canonical data for model training and evaluation. During inference, frames were processed using Ultralytics YOLOv8 for exercise detection and MediaPipe Pose for skeletal landmark extraction. The system computed joint angles and body orientations from the extracted landmarks, which were analyzed by a rule-based feedback engine that compared measured joint angles against heuristic thresholds representing proper form. Real-time feedback was provided through visual overlays and auditory cues, including short beeps for repetition counting and spoken guidance using pyttsx3, ensuring immediate, actionable feedback that supports safe and effective exercise execution.
+
+
+\section{Procedure}
+
+This section outlined the planned, step-by-step workflow that was followed to realize C.A.L.I.'s development and evaluation. It served to transparently document how data was collected and pre-processed, how the YOLOv8 and pose-matching models were trained, how these components were integrated into the real-time system, and how their performance was measured against predefined objectives. By detailing each phase in sequence, this section ensured methodological clarity, reproducibility, and alignment with the study's goals. The development and evaluation of C.A.L.I. proceeded through four main phases, each aligned with the study objectives and grounded in constructive research principles \cite{lukka2003constructive}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/aaa.jpg} 
+\caption{Prototype Flowchart}
+\label{fig:research_process}
+\end{figure}
+
+
+
+\section{Data Collection and Pre-processing}
+
+The study utilized a YOLO-format dataset of labeled image frames divided into training, validation, and testing subsets representing the exercise classes pull-up, push-up, squat, and stand. Each frame’s label file defined its bounding box and class index, providing the structure required for supervised learning. Although the original dataset was created from raw video recordings, only the extracted frames and YOLO label files were retained as the canonical dataset. During inference, MediaPipe Pose extracted 33 skeletal landmarks from detected subjects and normalized them to compute joint angles and body orientation parameters. To stabilize motion estimation and minimize jitter, the system used a rolling buffer implemented with a deque structure that stored a small number of recent frames for simple moving-average smoothing of computed angles. This method reduced latency while maintaining smooth and consistent angle estimation, providing reliable tracking performance suitable for real-time exercise analysis.
+
+
+\subsection{Model Training and Validation}
+
+The repository fine-tunes a YOLOv8 detector from Ultralytics using the annotated dataset. The training process is carried out through the main training script, which initiates the model training using parameters that specify the dataset location, number of training epochs, image size, batch size, and computing device. The training uses Ultralytics’ built-in training loop and default configurations for the optimizer, loss function, and data augmentation. There is no custom stochastic gradient descent (SGD) training loop or explicit implementation of the YOLO composite loss within the repository.
+
+
+
+\subsection{System Development}
+
+The researchers integrated the trained YOLOv8 detector and MediaPipe Pose estimator into a unified C.A.L.I. pipeline implemented in Streamlit, creating a cohesive system that bridged computer vision and biomechanical assessment. At runtime, the system performed the following sequential steps: (a) captured live video input from the user's camera; (b) performed YOLOv8 inference to detect the exercise type and localize the user within the frame; (c) extracted skeletal landmarks within the detected region of interest, enabling precise joint position tracking; (d) computed joint angles and evaluated form using a rule-based engine that compared measurements against predefined biomechanical thresholds; and (e) generated real-time visual and audio feedback through pyttsx3 text-to-speech synthesis and on-screen overlays whenever the measured joint angles deviated from proper form thresholds. This feedback loop operated at a minimum of 15 frames per second on standard edge devices to ensure low-latency interactivity and smooth user experience during real-time monitoring sessions, allowing users to receive immediate corrective guidance without perceptible delay.
+
+
+\subsection{Prototype System Runtime Workflow}
+
+\subsubsection{User Movement Capture}
+The process began when a user performed a physical exercise (e.g., squats, push-ups, pull-ups) in front of a webcam or camera module. This real-time video stream served as the primary data source for evaluating posture and movement, capturing the full range of user motion for subsequent analysis.
+
+\subsubsection{Pose Estimation and Angle Calculation}
+
+The system used the MediaPipe Pose model to detect key body landmarks such as the shoulders, elbows, hips, knees, and ankles. These landmarks were used to calculate joint angles, which served as the basis for determining whether the user’s posture aligned with the correct form.  By establishing precise spatial coordinates for each joint, the system could quantify deviations from ideal biomechanical positioning.
+
+\subsubsection{Posture Classification}
+
+The calculated joint angles were compared against predefined angle thresholds stored in the C.A.L.I.  system’s rule-based model. The system classified the detected posture as either correct or incorrect based on whether the computed joint positions fell within acceptable ranges, applying consistent, evidence-based standards across all exercise repetitions.
+
+\subsubsection{Real-Time Feedback Generation}
+
+When an incorrect posture was detected, the system immediately generated corrective feedback, such as "Keep your back straight" or "Lower your hips," depending on the specific deviation identified. When proper posture was maintained, the system provided positive reinforcement such as "Good form!" to encourage correct technique and reinforce motor learning.
+
+\subsubsection{User Response and System Adjustment}
+
+After receiving feedback, the user adjusted their posture, and the system continued to monitor the movement in real time. This continuous detection and feedback loop ensured ongoing responsiveness, allowing users to make instant corrections and maintain proper exercise form throughout each session, creating a dynamic interaction between user and system.
+
+
+
+\section{Performance Evaluation}
+
+This study adopts a design evaluation approach consistent with constructive research to validate the practical utility and effectiveness of the constructed artifact \cite{lukka2003constructive, kasanen1993constructive}. The evaluation phase focuses on verifying that the C.A.L.I. system meets its intended goals through carefully chosen performance indicators: Form Accuracy, Feedback Precision, and Response Latency. These metrics serve as validation rather than hypothesis-testing tools, demonstrating that the system operates reliably in realistic conditions and offers tangible improvements to exercise execution quality.
+
+The metrics, originally drawn from classification and real-time systems literature \cite{redmon2018yolov3, powers2011evaluation}, enable the assessment of C.A.L.I.'s performance in providing corrective guidance during physical activity. This evaluation is aligned with Hevner et al.'s \cite{hevner2004design} recommendation that artifacts be judged on functionality, completeness, consistency, and efficiency within their context of use.
+
+\subsection{Form Accuracy}
+
+Form Accuracy measured the C.A.L.I. system's ability to correctly classify user posture during an exercise as either correct or incorrect based on anatomical angles. This metric represented the proportions that matched ground-truth labels established by expert raters, serving as the primary indicator of the system's overall classification reliability.
+
+where:
+    \begin{itemize}
+        \item[$\bullet$] \textit{TP (True Positive)}: Correct form detected as correct
+        \item[$\bullet$] \textit{TN (True Negative)}: Incorrect form detected as incorrect
+        \item[$\bullet$] \textit{FP (False Positive)}: Incorrect form mistakenly detected as correct
+        \item[$\bullet$] \textit{FN (False Negative)}: Correct form mistakenly detected as incorrect
+    \end{itemize}
+    
+    A high accuracy indicated reliable real-time classification across exercises \cite{redmon2018yolov3}\cite{powers2011evaluation}.
+
+\subsection{Feedback Precision}
+
+Feedback Precision evaluated how accurately the feedback provided by C.A.L.I. corresponded to actual form errors. It measured the system's ability to issue corrective prompts only when needed and to avoid false or unnecessary guidance.
+
+\begin{equation}
+\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}
+\end{equation}
+
+where:
+    \begin{itemize}
+        \item[$\bullet$] \textit{TP (True Positive)}: Corrective feedback given for real form errors
+        \item[$\bullet$] \textit{FP (False Positive)}: Feedback mistakenly given when form was correct
+    \end{itemize}
+
+ A high feedback precision score indicated the system rarely interrupted the user unnecessarily and provided targeted, relevant guidance that aligned with actual movement mistakes. This minimized false alarms and ensured that corrective feedback was meaningful and grounded in genuine form deviations, maintaining user confidence in the system's assessments and preventing feedback fatigue. By delivering only high-confidence corrections, the system enhanced the user experience and reinforced the credibility of its form evaluations \cite{powers2011roc, yu2021fitness}.
+
+
+\subsection{Recall}
+
+Recall measured the system's ability to detect all actual form errors.
+
+\begin{equation}
+\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}
+\end{equation}
+
+where:
+    \begin{itemize}
+        \item[$\bullet$] \textit{TP (True Positive)}: Corrective feedback given for real form errors
+        \item[$\bullet$] \textit{FN (False Negative)}: Missed feedback when form was incorrect
+    \end{itemize}
+
+High recall ensured that few form mistakes were missed by the system, which was crucial for injury prevention and effective learning.
+
+\subsection{F1-Score}
+
+The F1-Score combined Precision and Recall to balance both concerns:
+
+\begin{equation}
+F1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation}
+
+\noindent This metric was particularly useful in evaluating the system when there was a trade-off between missed detections and false alarms.
+
+\subsection{Response Latency}
+
+Response Latency measured the delay between detecting incorrect posture and delivering corrective feedback. This metric was critical in ensuring near real-time intervention, allowing users to adjust movement immediately and prevent reinforcement of incorrect motor patterns. Lower latency values enabled tighter feedback loops, where users could associate corrections directly with movement errors, enhancing motor learning and reducing injury risk.
+
+
+ The formula for Response Latency (in milliseconds) was:
+    
+    \begin{equation}
+    \text{Response Latency (ms)} = T_{\text{feedback}} - T_{\text{error detection}}
+    \end{equation}
+    
+    where:
+    \begin{itemize}
+        \item[$\bullet$] \textit{T$_{\text{feedback}}$}: Timestamp when the system delivered feedback
+        \item[$\bullet$] \textit{T$_{\text{error detection}}$}: Timestamp when form deviation was detected
+    \end{itemize}
+    
+    A low response latency (\(< 500\) ms) was ideal for maintaining real-time interactivity. High latency could reduce the system's usefulness as a live instructional tool \cite{hevner2004design, yu2021fitness, saponas2013exercise}.
+
+\subsection{Mean Average Precision (mAP)}
+
+mAP evaluated detection accuracy across varying thresholds in the pose estimation pipeline (e.g., YOLOv8).
+    
+    \begin{itemize}
+        \item[$\bullet$] \textit{mAP@0.5}: Measured detection correctness at 50\% overlap (IoU).
+        \item[$\bullet$] \textit{mAP@0.5:0.95}:  Averaged precision across IoU thresholds from 0.5 to 0.95 in steps of 0.05.
+    \end{itemize}
+    
+    High mAP values (typically $>90\%$) indicated strong object and keypoint detection capabilities, which were essential for robust pose estimation~\cite{jocher2023yolov8}.
+
+\subsection{Percentage of Correct Keypoints (PCK)}
+
+PCK assessed how accurately body joints were localized in pose estimation:
+
+\begin{equation}
+\text{PCK} = \frac{\text{Correct Keypoints}}{\text{Total Keypoints}}
+\end{equation}
+
+Correct keypoints were those within a threshold distance from the ground truth. High PCK values (typically $>85\%$) confirmed the system's ability to understand body orientation~\cite{andriluka2014pose,iqbal2023yogapose}.
+
+\subsection{Root Mean Square Error (RMSE)}
+
+RMSE calculated the deviation between predicted and actual joint angles:
+
+\begin{equation}
+    \text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (p_i - g_i)^2}
+    \end{equation}
+    
+    where:
+    \begin{itemize}
+        \item[$\bullet$] $p_i$ = Predicted joint angle,
+        \item[$\bullet$] $g_i$ = Ground truth joint angle,
+        \item[$\bullet$] $n$ = Number of joint samples.
+    \end{itemize}
+    
+    Lower RMSE indicated more accurate pose tracking, directly influencing feedback quality\cite{huang2022squat}.
+
+\subsection{Frames Per Second (FPS)}
+
+FPS measured how many frames the system processed per second. A rate above 30 FPS was optimal for real-time feedback systems \cite{lugaresi2019mediapipe}. High FPS ensured smooth video capture and pose tracking, which was essential for maintaining system responsiveness during dynamic exercises. By processing frames at higher rates, the system could detect subtle postural changes with minimal temporal gaps, enabling low-latency feedback delivery and reducing the likelihood of missing critical form deviations during rapid movements. This granular temporal resolution was particularly important for exercises involving fast dynamic motion, where frame skipping or processing delays could result in undetected errors or delayed corrective guidance.
+
+
+
+\section{Theoretical Framework}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/la.jpg}
+\caption{Theoretical Framework of the Study}
+\label{fig:research_process}
+\end{figure}
+
+
+The theoretical framework of this study illustrates the foundational concepts that support the development of C.A.L.I.: Real-Time Calisthenics Form Checker Using YOLOv8 and Pose Estimation. It integrates theories of computer vision, artificial intelligence, and human movement analysis to explain how the system functions from data perception to feedback delivery. The framework reflects the relationship among the study variables and the theoretical bases for each functional component of the system.
+
+At the core of the framework is the application of Computer Vision Theory, which supports the automated visual perception of human movement through image and video analysis. This theory provides the foundation for using deep learning models such as YOLOv8, which interprets visual data to detect exercise types with high precision. Complementing this is the Pose Estimation Theory, which explains how body landmarks can be computationally identified and used to model human movement. The study adopts MediaPipe Pose, a pre-trained model capable of estimating thirty-three key body landmarks in real time. The outputs of this model serve as the basis for Rule-Based and Heuristic Analysis, which applies mathematical and logical conditions to evaluate movement correctness and form consistency. This integration aligns with heuristic decision-making theory, which posits that reliable conclusions can be derived from rule-based approximations when consistent data patterns are observed.
+
+The framework also includes the concept of Feedback Learning Theory, which suggests that continuous, immediate feedback enhances user performance and retention. By implementing real-time corrective feedback, the system reinforces proper exercise form and encourages progressive improvement. The feedback mechanism is designed to simulate human guidance, providing textual or auditory cues when form deviations are detected. Moreover, the study is supported by Human–Computer Interaction (HCI) Theory, emphasizing usability and accessibility in system design. The integration of these theories ensures that the system not only functions accurately at a technical level but also delivers an intuitive user experience through accessible edge devices such as smartphones.
+
+\subsection{Computer Vision Theory}
+
+This theory underpinned the system's ability to interpret raw video input and transform it into analyzable data. Through YOLOv8, the framework detected the presence and type of calisthenic activity, while MediaPipe Pose extracted skeletal landmarks for joint tracking. By applying computer vision principles, the system achieved real-time recognition of movements and precise mapping of body configurations, ensuring that every exercise was captured with high fidelity.
+
+\subsection{Rule-based Form Assessment Theory}
+
+At the core of the framework, this theory focused on predefined geometric and kinematic rules to assess correctness. The system used a rule-based approach, wherein each exercise form was evaluated according to threshold-based conditions for joint angles and body alignment. For example, the system compared the user's joint angles against ideal reference values within a permissible error margin (e.g., $\pm 10°$). Deviations beyond these limits triggered corrective feedback. This heuristic method provided interpretable, condition-driven assessments that determined whether the user's posture conformed to the correct execution of each exercise \cite{huang2022squat, yu2021fitness}.
+
+\subsection{Immediate Feedback Learning Theory}
+
+This theory emphasized the value of rapid intervention in reinforcing motor skills. C.A.L.I. applied this by delivering real-time audio and visual feedback within milliseconds of detecting an error. Such immediacy prevented repeated mistakes and reinforced motor learning, promoting safer and more efficient exercise performance.
+
+
+Together, these three theories formed a cohesive foundation for C.A.L.I., linking established scientific principles to practical system implementation. The three theories functioned as interdependent pillars: Computer Vision Theory provided sensing capability to perceive user movement; Rule-based Form Assessment Theory supplied evaluative logic to judge movement quality; and Immediate Feedback Learning Theory ensured judgments were delivered with sufficient immediacy to drive behavioral change.
+The framework translated theoretical constructs into functional system modules: detection through YOLOv8 and MediaPipe, evaluation through geometric and kinematic rules, and guidance through real-time feedback. This mapping between theory and implementation ensured that C.A.L.I. enhanced motor skill acquisition while reducing injury risk.
+
+
+%=======================================================%
+%%%%% Do not delete this part %%%%%%
+\clearpage
+
+\printbibliography[heading=subbibintoc, title={\centering Notes}]
+\end{refsection}

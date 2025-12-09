@@ -1,0 +1,802 @@
+
+\chapter{Results and Discussion}
+\begin{refsection}
+
+This chapter presented the results obtained from the development and evaluation of the proposed AI-powered real-time form correction system for calisthenic exercises. The system was built using YOLOv8 for object detection and Mediapipe Pose for pose estimation. The results were discussed in relation to the research objectives, which included system development, model performance evaluation, and effectiveness of real-time feedback. In addition to reporting system outputs, this chapter also interpreted the findings, explored their implications, highlighted limitations, and situated the study within existing literature.
+
+\section{Data Collection}
+
+The data collection phase establishes a representative visual foundation for exercise detection, enabling the model to generalize across real-world deployment scenarios. This approach aligns with the theoretical objective of capturing movement variability while maintaining sufficient class balance for supervised learning.
+
+The dataset comprised 34 exercise recordings: 17 push-ups, 3 pull-ups, and 14 squats, collected from three male participants. Footage was captured across heterogeneous environments dim indoor settings, outdoor scenes, and rural locations with substantial background clutter intentionally maximizing contextual diversity.
+
+Videos were processed using a custom frame extraction script to identify salient keyframes for annotation. Annotators used a cloud-based platform to label bounding boxes for each exercise class, then exported the curated imagery and annotations into training splits conforming to YOLO conventions.
+
+Dataset inspection confirmed that environmental diversity strengthens model robustness, though the limited volume of pull-up recordings introduces class imbalance. Deliberate inclusion of variable lighting and noisy backgrounds enhances representativeness and supports real-world applicability.
+
+A dedicated acquisition workflow combined participant-recorded exercise videos with a custom OpenCV-based frame extractor that sampled sequences at fixed intervals. This module standardized capture frequency, preserved motion fidelity, and automatically routed frames into exercise-specific categories inferred from video metadata, laying the groundwork for balanced class representation. Roboflow’s collaborative annotation environment then enabled precise bounding-box labeling across push-up, pull-up, squat, and neutral postures, ensuring consistent class semantics and traceable annotation histories.
+
+The combination of heterogeneous recording environments ranging from dim indoor spaces to outdoor and rural backdrops and disciplined annotation produced a dataset that mirrors real deployment conditions while retaining methodological rigor. Continual monitoring of label distribution and annotator agreement reduced labeling drift and highlighted the need for additional samples in underrepresented classes, guiding subsequent data collection iterations.
+Image recommendation: workflow diagram showing the progression from raw video capture through frame extraction to annotated imagery within Roboflow.
+
+
+
+\subsection{\textit{Frame Extraction Routine}}
+
+This module interfaces with the video capture library to iterate through raw recordings and sample frames at a configurable interval. By automatically creating destination directories and preserving the chronological order of frames, it ensures that motion cues essential for exercise recognition remain intact. The routine prints informative summaries of extracted counts, which supports traceability when multiple acquisition sessions are processed in sequence.
+
+A secondary benefit of the routine is its deterministic naming strategy, which encodes the source clip and time index in every exported image. This convention simplifies downstream annotation because annotators can quickly cross-reference frames with their original context. The consistent cadence of extraction also mitigates selection bias by avoiding ad hoc frame picking, thereby strengthening the statistical validity of the collected dataset.
+
+\setcounter{figure}{0}
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/datasetpic1.png}
+\caption{Frame Extraction Routine}
+\label{fig:dataset_Frame Extraction Routine}
+\end{figure}
+
+
+\subsection{\textit{Batch Orchestration Component}}
+
+The companion function walks through every video stored for collection and dispatches each one to the extraction routine. It applies rule-based keyword matching on filenames to infer exercise categories and routes frames into the corresponding class-specific pools. This automated triage step removes the need for manual folder management during collection, preserving researcher time and reducing the risk of misfiled samples.
+The orchestration component also constructs any missing directories on the fly so that new classes or variations can be incorporated without reconfiguring the workflow. When paired with the frame extractor, it forms a reproducible pipeline that can be executed after every recording session, guaranteeing consistent ingestion of fresh material before annotation in the external labeling platform.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/datasetpic2.png}
+\caption{Batch Orchestration Component}
+\label{fig:dataset_Batch Orchestration Component}
+\end{figure}
+
+\section{Data Preprocessing}
+
+Preprocessing transforms annotated imagery into a rigorously structured dataset suitable for YOLOv8 training, operationalizing the framework for human-action recognition. This stage safeguards data integrity, standardizes label formatting, and prepares inputs aligned with model expectations.
+
+The pipeline ingested annotated outputs from the collection phase image-label pairs, class dictionaries, and metadata reflecting annotation quality and organized them into training, validation, and test partitions to maintain experimental rigor.
+
+Python-based utilities validated annotation completeness, standardized label coordinates into YOLO format, and confirmed alignment between class indices and model configuration. Platform defaults enabled geometric transformations and color jitter during training, while manual quality checks ensured extracted frames retained motion clarity and minimized blur.
+
+Systematic preprocessing improved label consistency across dataset iterations, particularly when reconciling annotations from multiple annotators. Moderate augmentation preserved motion cues while introducing variability that reduced overfitting, as evidenced by stabilized validation metrics in later training runs.
+
+Downstream preprocessing modules validated annotation completeness, converted labels into the coordinate system expected by YOLO-based detectors, and assembled the imagery into stratified training, validation, and testing splits. Automated checks verified that each image-label pair remained synchronized, and exercise-specific folders were reconciled to maintain class balance despite the limited availability of pull-up specimens. When necessary, augmentation routines embedded within the Ultralytics interface provided stochastic transformations such as flips and color shifts to bolster generalization without compromising pose legibility.
+
+These preprocessing steps transformed raw annotations into a cohesive dataset ready for transfer learning. By consolidating metadata about recording conditions and annotator decisions, the team preserved transparency in the data lineage, an important aspect for undergraduate thesis documentation. The resulting dataset captures both movement variation and environmental noise, mitigating overfitting risks during training.
+Image recommendation: pipeline schematic illustrating preprocessing stages from annotated frames to finalized training/validation/test splits.
+
+\clearpage
+
+\subsection{\textit{Dataset Preparation Utility}}
+
+The same batch orchestration logic plays a pivotal role once annotations are returned from the labeling environment. By re-running the extraction sequence or adapting its directory creation logic, the team can restructure annotated assets into standardized splits for training, validation, and testing. The module’s habit of verifying directory existence prevents overwriting curated datasets while still allowing incremental updates when new labels arrive.
+In addition, the naming convention introduced during extraction propagates into the annotated corpus, enabling automated checks that confirm each label file aligns with its corresponding image. This consistency supports quality assurance scripts and assists researchers when reconciling annotation feedback or auditing class distributions before training.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/datasetpic3.png}
+\caption{Dataset Preparation Utility}
+\label{fig:dataset_Dataset Preparation Utilityt}
+\end{figure}
+
+\subsection{\textit{Class Routing Logic}}
+
+The conditional mapping that assigns frames to exercise-specific repositories serves as an implicit preprocessing step. It encodes domain knowledge namely the set of targeted movements directly into the data pipeline, ensuring that the resulting dataset remains aligned with research objectives. Because the logic hinges on descriptive metadata in recording filenames, the team can quickly adjust categorization rules to incorporate new exercise variants without rewriting large portions of code.
+This routing mechanism also underpins later balancing strategies. By maintaining separate reservoirs of frames per exercise from the outset, researchers can sample proportional subsets during train-validation-test splitting, which counteracts the imbalance introduced by the comparatively scarce pull-up recordings. The module therefore bridges data collection and preprocessing by preserving semantic structure across both stages.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/datasetpic4.png}
+\caption{Class Routing Logic}
+\label{fig:dataset_Class Routing Logic}
+\end{figure}
+
+
+\section{Model Training with YOLOv8}
+
+Model development centered on fine-tuning the YOLOv8n architecture via the Ultralytics Python API. The training routine executed over 50 epochs at a 640-pixel input resolution, adopting a batch configuration aligned with CPU constraints to accommodate the approximately 1808 images per epoch. Transfer learning from pretrained weights accelerated convergence, while automated validation after each epoch produced precision, recall, and mean average precision (mAP) metrics that informed iterative refinements.
+
+Checkpointing preserved the best-performing weights for evaluation, and optional export to interoperable formats (e.g., ONNX) facilitated downstream integration with pose-feedback prototypes. Monitoring of training curves emphasized robust performance on push-up and squat classes, yet highlighted persistent sensitivity gaps for pull-up detection, underscoring the importance of additional data or class-specific augmentation.
+Image recommendation: learning-curve plot depicting training and validation mAP or precision/recall trends across epochs.
+
+Successive training runs demonstrated progressive improvements in detection metrics, particularly for push-ups and squats, validating the benefit of transfer learning despite CPU-bound constraints. Performance monitoring revealed persistent challenges in pull-up detection due to limited exemplars, motivating recommendations for future data augmentation.
+
+Limitations include CPU-only training, which lengthened experimentation cycles and hindered extensive hyperparameter exploration. The documentation lacks explicit references to optimizer adjustments, early-stopping criteria, or held-out test evaluation, complicating deeper robustness analysis.
+
+\clearpage
+
+\subsection{\textit{Training Orchestrator Module}}
+
+The primary training script initializes the lightweight detector architecture provided by the Ultralytics framework and binds it to the curated dataset configuration. Through explicit specification of epochs, image resolution, and batch sizing, the module aligns computational demands with available hardware while delivering a repeatable training regimen. Its reliance on pretrained weights accelerates convergence, embodying the project’s theoretical commitment to transfer learning for human-movement recognition.
+During execution, the orchestrator delegates internal validation to the framework, capturing precision, recall, and mean average precision metrics after each epoch. These diagnostics guide iterative refinement of data preprocessing choices and highlight class-specific weaknesses, such as the limited pull-up representation. The script thus functions as both a training engine and a monitoring interface that keeps the research team informed about model behavior.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/datasetpic5.png}
+\caption{Training Orchestrator Module}
+\label{fig:dataset_Training Orchestrator Module}
+\end{figure}
+
+
+\subsection{\textit{Export and Deployment Handler}}
+
+After training, the module invokes the framework’s export utilities to save the tuned detector in formats suitable for deployment or further experimentation. This step archives the best-performing weights while also preparing alternative representations that can be consumed by benchmarking scripts or downstream applications such as prototype feedback systems. By automating export immediately after training, the module reduces the likelihood of version drift between experiments.
+
+The handler’s structure also encourages disciplined record-keeping. Because the export call sits alongside the training invocation, every run naturally produces artifacts that can be cataloged with the associated hyperparameters and dataset snapshot. This tight coupling between validation outcomes and saved models underpins rigorous thesis documentation and facilitates later comparisons when hyperparameters are tuned or additional data is introduced.
+
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/datasetpic6.png}
+\caption{Export and Deployment Handler}
+\label{fig:dataset_Export and Deployment Handler}
+\end{figure}
+
+
+\section{Model Training with MediaPipe Pose}
+
+This component aims to construct a reliable real-time heuristic coach that interprets pose landmarks and generates form-specific feedback. The approach formalizes the hypothesis that well-crafted geometric rules can approximate expert-level guidance without a fully learned model.
+
+Rule thresholds (e.g., elbow angles, hip depth ratios) were codified per skill level, and landmark smoothing was applied to suppress frame-level noise before rule evaluation. Handcrafted thresholds captured expected kinematic patterns, yielding consistent rep detection during bench tests, with median rep-count agreement exceeding 95\% across evaluated sessions.
+
+However, heuristic rules risk underperformance on body types or camera angles not represented in the tuning data. Observed false positives during occlusions highlight this vulnerability. Without explicit calibration data, robustness across varying lighting conditions and unconventional camera placements remains unestablished.
+
+
+
+\section{Model Accuracy Testing}
+
+Accuracy testing quantifies how faithfully the detection and pose subsystems recognize exercises and track joints, providing empirical support for their integration into the prototype.
+
+Evaluation employed summarized metrics: YOLO precision and recall, and MediaPipe PCK (Percentage of Correct Keypoints). Per-run statistics (accuracy $\approx 0.96$, precision $\approx 1.0$, PCK $\approx 0.89$) were aggregated into section-wise means and visualized via histograms and bar charts.
+
+YOLO's near-perfect precision demonstrates suitability for single-person exercise detection, while MediaPipe's PCK indicates acceptable spatial fidelity for rule evaluation. However, evaluation was limited to controlled or lightly occluded scenes, leaving generalization unverified. Pose accuracy deteriorates for extreme joint flexion, potentially biasing downstream rules.
+
+
+\section{Hyperparameter Tuning and Model Retraining}
+
+Tuning refines detection and pose performance while balancing latency targets, ensuring the prototype operates within real-time constraints without sacrificing accuracy.
+
+Adjustable parameters YOLO confidence and IoU thresholds, pose smoothing windows, and rule thresholds were available but lacked systematic tuning procedures or documented search ranges. Current configuration reflects static values (confidence 0.35, smoothing window 5), indicating manual tuning based on visual inspection.
+
+Empirically, the selected parameters sustain high precision while preserving acceptable FPS, suggesting a workable balance for the present dataset. However, without ablation studies, the relative contribution of each parameter to performance remains unquantified.
+
+
+\section{System Development}
+
+The development phase consolidated perception, coaching, and delivery capabilities into a coherent CALI runtime. Each subsystem was reworked so that model outputs flow deterministically into user-facing feedback while remaining configurable for future experimentation.
+
+
+\subsection{Model  Pipeline}
+
+
+Establish a unified inference flow that converts raw camera streams into actionable detections. Live RGB frames, calibration constants, and confidence thresholds supplied via runtime configuration. The pipeline schedules inference windows, batches frames through the detection backbone, and enforces confidence filtering to stabilise bounding-box outputs. Detection results feed downstream pose estimation and rule-based assessment routines through shared structures. Performance is sensitive to lighting variation and camera positioning, requiring calibration before each deployment. The module supplies consistent object-level cues that enable the broader coaching logic to reason about user posture.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Model pipeline.png}
+\caption{Model pipeline}
+\label{fig:Model_pipeline}
+\end{figure}
+
+
+\subsection{Pose Estimation Module}
+
+Recover full-body joint landmarks that complement detection boxes for fine-grained posture analysis. Cropped regions of interest, camera geometry defaults, and smoothing hyperparameters. The module orchestrates landmark inference, applies temporal smoothing, and normalises visibility scores to filter noisy joints. Landmark arrays become direct  for the coaching engine and visualization overlays to maintain semantic continuity. Visibility drops in occluded scenarios and uncommon body proportions, necessitating fallback heuristics. Reliable joint trajectories make it possible to assess biomechanical form rather than surface-level motion.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Pose Estimation Module.png}
+\caption{Pose Estimation Module}
+\label{fig:Pose_Module}
+\end{figure}
+
+
+\subsection{Coaching Logic Engine}
+
+Translate model outputs into instructional feedback aligned with defined proficiency levels. Landmark streams, detection labels, and level-specific threshold schemas. Finite-state tracking with temporal windows converts joint angles and ratios into progression phases while tagging deviations. Feedback messages propagate to the audio subsystem and on-screen overlays in synchrony with rep counting. Rule precision depends on the calibration of biomechanical thresholds, which may require localisation for diverse populations. Structured logic transforms measurements into meaningful cues that promote incremental improvement.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Coaching Logic Engine.png}
+\caption{Coaching Logic Engine}
+\label{fig:Coaching_Engine}
+\end{figure}
+
+\subsection{Session Orchestration Layer}
+
+Manage camera capture, inference scheduling, metric logging, and persistence for each workout session. User-selected session parameters, hardware availability data, and persisted preferences. Threaded orchestration binds capture, inference, and feedback publishers while coordinating asynchronous queues used by the web client. It anchors all runtime modules, ensuring consistent timings and error handling across detection, coaching, and storage components. Real-time guarantees depend on hardware throughput; degraded environments may require reduced frame rates. The layer ensures reproducible execution pathways, enabling trustworthy longitudinal studies.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Session Orchestration Layer.png}
+\caption{Session Orchestration Layer}
+\label{fig:Session_Layer}
+\end{figure}
+
+\subsection{User Feedback Interfaces}
+
+Convey insights to exercisers through visual overlays and audio prompts with minimal latency. Processed frame annotations, feedback severity tags, and localisation strings. Overlay routines render skeletal highlights, metrics, and alerts, while the audio manager queues speech or tone notifications based on severity thresholds. Both interfaces subscribe to coaching outputs and session state updates to present consistent guidance. Excessive feedback may overwhelm users, so throttling heuristics must be tuned carefully. Effective communication closes the loop between analytics and behavioural change.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/User Feedback Interfaces.png}
+\caption{User Feedback Interfaces}
+\label{fig:User_Interfaces}
+\end{figure}
+
+\subsection{System Testing and Evaluation}
+
+Validation activities ensured the integrated system functions predictably across diverse conditions. Empirical and user-focused assessments were coordinated to confirm robustness and instructional effectiveness.
+
+\subsection{Synthetic Scenario Benchmarking}
+
+Emulate edge cases and predictable movements to stress perception modules. Labeled video corpora, scripted motion patterns, and parameter sweeps for lighting and occlusion. Batch evaluation harnesses run detectors and pose estimators against reference annotations to compute error distributions. Discrepancy reports feed into calibration updates for detection confidence and pose smoothing factors. Synthetic scenarios may not capture the full range of real-world variability. Controlled benchmarking provides a baseline for change detection during iterative development.
+
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Synthetic Scenario Benchmarking.png}
+\caption{Synthetic Scenario Benchmarking}
+\label{fig:Synthetic_Benchmarking}
+\end{figure}
+
+\subsection{Regression Evaluation Harness}
+
+Detect functional regressions whenever pipeline components change. . Recorded session archives, historical metric baselines, and automated comparison thresholds. . Continuous scripts replay archived data, recompute key metrics, and flag deviations exceeding configured tolerances. . Alerts route to development workflows, prompting targeted inspection of recent code changes. . Archival coverage must stay current to represent new movement patterns or hardware conditions. . Automated regression checks maintain confidence in rapid iteration cycles.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Regression Evaluation Harness.png}
+\caption{Regression Evaluation Harness}
+\label{fig:Regression_Harness}
+\end{figure}
+
+\subsection{Human-in-the-Loop Validation}
+
+ Assess feedback clarity and correctness with actual participants. Volunteer exercise sessions, qualitative questionnaires, and session-level analytics. Moderated trials capture subjective reactions and correlate them with objective performance indicators. Findings inform refinement of coaching thresholds and feedback phrasing for better comprehension. Human trials require logistical coordination and may introduce observer bias. Lived experience validates that detected issues align with user perception and promotes sustained engagement.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Human-in-the-Loop Validation.png}
+\caption{Human-in-the-Loop Validation}
+\label{fig:Human_Validation}
+\end{figure}
+
+\subsection{Telemetry and Log Analysis}
+
+Monitor runtime behaviour in situ to uncover latent reliability issues. Session logs, warning counts, latency traces, and database persistence records. Aggregation scripts parse telemetry streams, classify anomalies, and surface trends such as resource contention or camera failures. Insights cycle back into prioritising fixes within the orchestration and feedback subsystems. Telemetry volume can be high; filtering strategies must separate noise from actionable signals. Data-driven insights extend beyond laboratory conditions, aligning improvements with deployment realities.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Telemetry and Log Analysis.png}
+\caption{Telemetry and Log Analysis}
+\label{fig:Telemetry_Log Analysis}
+\end{figure}
+
+\subsection{System Performance Metrics}
+
+Performance analysis quantified accuracy, precision, and responsiveness to substantiate system readiness. Metric pipelines were designed to characterise perception fidelity alongside real-time behaviour.
+
+\subsection{Detection Accuracy Assessment}
+
+Measure how reliably the detection model recognises target exercises. Frame-level ground truth labels, predicted labels, and confidence scores. Metrics such as accuracy, precision, recall, F1, and mean average precision are computed per session and summarised across cohorts. Results inform threshold tuning within the detection pipeline and highlight runs requiring recalibration. Ground truth quality directly impacts measured performance; annotation drift must be controlled. Quantified detection quality underpins trust in subsequent pose and feedback stages.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Detection Accuracy Assessment.png}
+\caption{Detection Accuracy Assessment}
+\label{fig:Detection_Assessment}
+\end{figure}
+
+\subsection{Pose Quality Evaluation}
+
+Quantify joint visibility and positional fidelity for form analysis. Landmark coordinates, visibility scores, and predefined visibility thresholds. The pipeline calculates average visibility, landmark error, and percentage of correct keypoints, applying smoothing to reduce noise. Pose metrics feed dashboards used by coaching designers to adjust rule tolerances. Metrics may degrade under severe occlusion, necessitating adaptive visibility thresholds. Reliable pose metrics validate that joint-level assessments are grounded in accurate spatial data.
+
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Pose Quality Evaluation.png}
+\caption{Pose Quality Evaluation}
+\label{fig:Pose_Evaluation}
+\end{figure}
+
+\subsection{Feedback Precision Analysis}
+
+Evaluate how precisely coaching messages align with actual user performance. Feedback logs, rep counts, rule-trigger frequencies, and user outcome records. Statistical summaries compare warning rates against observed form deviations, isolating false positives and false negatives. Findings guide refinement of rule conditions and prioritisation of messaging templates. Mapping qualitative user outcomes to quantitative triggers can be ambiguous without extensive annotations. Precision analysis ensures feedback remains credible, supporting behavioural adherence.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Feedback Precision Analysis.png}
+\caption{Feedback Precision Analysis}
+\label{fig:Feedback_Analysis}
+\end{figure}
+
+\subsection{System Responsiveness Monitoring}
+
+Characterise real-time performance through latency and frame throughput. Frame timestamps, processing durations, and frames-per-second measurements. The monitoring pipeline derives averages, percentile latencies, and FPS extrema, storing them alongside session metadata. Responsive metrics influence scheduling policies and hardware recommendations within the orchestration layer. Variability in client hardware may skew aggregated statistics, requiring stratified reporting. Ensuring consistent responsiveness maintains immersion and prevents negative user experiences.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/System Responsiveness Monitoring.png}
+\caption{System Responsiveness Monitoring}
+\label{fig:System_Monitoring}
+\end{figure}
+
+\section{System Performance Summary Table}
+
+Overview of Summary Tables. The following tables synthesise the central tendency of the recommended metrics for each subsystem. This introductory note clarifies that every table should be read as a checkpoint on overall health rather than a definitive performance guarantee; the accompanying commentary contextualises how to interpret divergences across metrics and when to initiate follow-on analysis.
+
+
+\setcounter{table}{0}
+
+\section{System Performance Metrics}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{12pt}
+\caption{System Performance Evaluation}
+\label{tab:system_performance_metrics}
+\begin{tabular}{c c c}
+\toprule
+\textbf{Section} & \textbf{Metric} & \textbf{Mean} \\
+\midrule
+0 & latency\_avg\_ms & 95.188306 \\
+1 & latency\_p95\_ms & 140.023 \\
+2 & fps\_avg & 11.434378 \\
+3 & fps\_min & 0.111 \\
+4 & fps\_max & 13.235\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{\ref{tab:system_performance_metrics}} System Performance Summary Metrics. This table consolidates the recommended indicators for the system performance stack, presenting arithmetic means across 45 runs. The comprehensive evaluation encompasses critical performance dimensions including latency measurements, frame rate stability, and temporal consistency metrics.
+
+The observed means were latency\textunderscore avg\textunderscore ms: 95.188; latency\textunderscore p95\textunderscore ms: 140.023; fps\textunderscore avg: 11.434; fps\textunderscore min: 0.111; fps\textunderscore max: 13.235, with values ranging from fps\textunderscore min (0.111) to latency\textunderscore p95\textunderscore ms (140.023). These metrics collectively provide insight into both average system responsiveness and worst-case performance scenarios, enabling practitioners to understand the full spectrum of operational characteristics.
+
+By reviewing the joint behaviour of these metrics, practitioners can prioritise follow-up experiments and identify performance bottlenecks. The 139.911 span between the lowest and highest means provides an empirical bound on how much the subsystem fluctuates in the current dataset, signalling when additional calibration or data collection is warranted. Furthermore, the disparity between minimum and maximum frame rates suggests variability in rendering consistency, which may warrant investigation into frame pacing optimization and resource allocation strategies. This analysis framework facilitates data-driven decision-making regarding system refinements and resource prioritization.
+
+% Push up Exercise Trial Performance Metrics  %
+
+
+\begin{table}[H]\centering\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{0.9}\caption{Push-up Exercise Trial Performance}\label{tab:trial_metrics}\begin{tabular}{ccc}\toprule\textbf{Trial No.} & \textbf{Attempts} & \textbf{Counted} \\\midrule 1 & 4 & 3 \\ 2 & 4 & 3 \\ 3 & 5 & 5 \\ 4 & 5 & 5 \\ 5 & 9 & 9 \\ 6 & 10 & 10 \\ 7 & 11 & 8 \\ 8 & 12 & 10 \\ 9 & 12 & 12 \\ 10 & 13 & 12 \\\midrule\textbf{Total:} & \textbf{85} & \textbf{77} \\\bottomrule\end{tabular}\end{table}
+
+\textbf{Performance Summary:}
+\begin{itemize}
+\item Accuracy (\%): 90.59
+\item Error Rate (\%): 9.41
+\end{itemize}
+
+\textbf{\ref{tab:trial_metrics}} For the push-up trials, the system recorded a total of 77 counted repetitions out of 85 actual attempts, yielding an accuracy rate of 90.59 percent. The error rate of 9.41 percent indicates a relatively consistent detection capability for upper-body movements that involve linear, repetitive motion. Errors were mostly observed in trials with higher repetition counts, such as trials 7 and 8, suggesting potential frame detection drops or form variability at faster execution speeds. Overall, the push-up detection accuracy demonstrates a reliable performance for this exercise type, although minor miscounts highlight the need for improved temporal recognition and pose tracking stability during rapid sequences.
+
+% Pull-ups Exercise Trial Performance Metrics  %
+
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{Pull-up Exercise Trial Performance}
+\label{tab:trial_metrics2}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Trial} & \textbf{Attempts} & \textbf{Counted} \\
+\midrule
+1 & 2 & 1 \\
+2 & 2 & 2 \\
+3 & 2 & 2 \\
+4 & 3 & 3 \\
+5 & 4 & 3 \\
+6 & 3 & 3 \\
+7 & 4 & 4 \\
+8 & 4 & 4 \\
+9 & 5 & 5 \\
+10 & 5 & 5 \\
+\midrule
+\textbf{Total} & \textbf{34} & \textbf{32} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Performance Summary:}
+\begin{itemize}
+\item Accuracy (\%): 94.12
+\item Error Rate (\%): 5.88
+\end{itemize}
+
+\textbf{\ref{tab:trial_metrics2}} The pull-up data show that the system achieved 32 correct counts from 34 actual attempts, resulting in a 94.12 percent accuracy rate. This relatively high accuracy can be attributed to the more pronounced vertical motion pattern and clearer pose differentiation between the start and end positions of each repetition. Minor inaccuracies appeared in the first and fifth trials, where the system undercounted by one repetition, possibly due to slight deviations in form or partial visibility of the subject’s upper limbs. The low error rate of 5.88 percent suggests that the prototype effectively recognizes controlled, vertically oriented exercises with minimal ambiguity in keypoint tracking.
+
+% Squat ExerciseTrial Performance Metrics  %
+
+\begin{table}[H]\centering\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{0.9}\caption{Squat ExerciseTrial Performance}\label{tab:trial_metrics3}\begin{tabular}{ccc}\toprule\textbf{Trial No.} & \textbf{Attempts} & \textbf{Counted} \\\midrule 1 & 3 & 3 \\ 2 & 3 & 3 \\ 3 & 5 & 5 \\ 4 & 5 & 5 \\ 5 & 9 & 8 \\ 6 & 9 & 8 \\ 7 & 10 & 10 \\ 8 & 10 & 10 \\ 9 & 13 & 12 \\ 10 & 13 & 12 \\\midrule\textbf{Total:} & \textbf{90} & \textbf{86} \\\bottomrule\end{tabular}\end{table}
+
+\textbf{Performance Summary:}
+\begin{itemize}
+\item Accuracy (\%): 95.56
+\item Error Rate (\%): 4.44
+\end{itemize}
+
+\textbf{\ref{tab:trial_metrics3}} The squat trials resulted in 86 counted repetitions out of 90 total attempts, corresponding to an accuracy of 95.56 percent and an error rate of 4.44 percent. This represents the highest performance among all exercise categories. The consistency in squat recognition may be due to the distinctive lower-body motion and stable body orientation during each repetition, which facilitates MediaPipe’s pose detection. Slight undercounting in trials with higher repetitions indicates that fatigue-related form variations or partial occlusions could affect recognition accuracy. Nonetheless, the results suggest that the prototype performs optimally in exercises characterized by symmetrical, full-body movements.
+
+% Mixed exerciseTrial Performance Metrics  %
+
+\begin{table}[H]\centering\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{0.9}\caption{Mixed Exercise Trial Performance}\label{tab:trial_metrics4}\begin{tabular}{rcc}\toprule\textbf{Trial No.} & \textbf{Attempts} & \textbf{Counted} \\\midrule 1 & 8 & 8 \\ 2 & 9 & 5 \\ 3 & 10 & 8 \\ 4 & 13 & 8 \\ 5 & 10 & 10 \\ 6 & 8 & 5 \\ 7 & 6 & 5 \\ 8 & 11 & 10 \\ 9 & 10 & 10 \\ 10 & 10 & 6 \\ 11 & 11 & 10 \\ 12 & 11 & 10 \\ 13 & 13 & 10 \\ 14 & 12 & 10 \\ 15 & 11 & 11 \\\midrule\textbf{Total} & \textbf{151} & \textbf{122} \\\bottomrule\end{tabular}\\\vspace{0.15cm}\textit{Accuracy: 80.79\% \quad Error Rate: 19.21\%}\end{table}
+
+\textbf{\ref{tab:trial_metrics4}} In the mixed exercise trials, the system recorded 122 counted repetitions out of 151 total attempts, resulting in an accuracy rate of 80.79 percent and an error rate of 19.21 percent. This is the lowest accuracy among all groups, likely due to the variability in exercise type, transitions between movements, and differences in body positioning. The system may have encountered difficulty in classifying distinct movements when the subject alternated between push-ups, pull-ups, and squats, leading to missed or partial detections. Environmental factors such as lighting changes and camera angle shifts may have further affected pose estimation consistency. These findings emphasize the need for improved model generalization when handling multiple exercise types within a single session.
+
+%  Overall summary of prototype performance  %
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{10pt}
+\caption{Exercise Performance Summary}
+\label{tab:exercise_metrics5}
+\begin{tabular}{c c c c c}
+\toprule
+\textbf{Exercise Type} & \textbf{Total Attempts} & \textbf{Total Counted} & \textbf{Accuracy (\%)} & \textbf{Error Rate (\%)} \\
+\midrule
+Push\textunderscore ups & 85 & 77 & 90.59 & 9.41 \\
+Pull\textunderscore ups & 34 & 32 & 94.12 & 5.88 \\
+Squats & 90 & 86 & 95.56 & 4.44 \\
+Mixed / All & 151 & 122 & 80.79 & 19.21 \\
+\midrule
+\textbf{Overall} & \textbf{360} & \textbf{317} & \textbf{88.06} & \textbf{11.94} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\textbf{\ref{tab:exercise_metrics5}} Across all exercise types, the system achieved an overall accuracy of 88.06 percent, demonstrating satisfactory performance for an early-stage prototype. The most accurate detections occurred in squats (95.56 percent) and pull-ups (94.12 percent), while push-ups and mixed exercises exhibited higher error rates. The reduced performance in the mixed group highlights the prototype’s sensitivity to changes in exercise type and execution quality. These results indicate that the system performs best under controlled and consistent movement patterns, and future improvements in model training and pose filtering could enhance its robustness in dynamic or multi-activity scenarios.
+
+
+
+\setcounter{figure}{0}
+'
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.8\textwidth]{figures/System MetricLatency Avg Ms.png}
+\caption{System Metric: Latency Avg Ms}
+\label{fig:fps_avgms}
+\end{figure}
+
+\textbf{\ref{fig:fps_avgms}} System Metric: Latency Avg Ms. This distribution illustrates latency avg ms across 45 observations, with a mean of 95.188, median 96.721, and standard deviation 6.818. The central 90\% interval spans 80.260 to 102.120, signalling a 21.860 width of typical variability. The close alignment between mean and median (difference of 1.533 ms) suggests a relatively symmetric distribution, indicating consistent latency behaviour across the observation window.
+
+Examining the spread and tail behaviour supports triage decisions: narrow, symmetric shapes indicate stable production readiness, whereas broader intervals such as the observed 21.860 range suggest targeted data audits, calibration adjustments, or hardware profiling before release. The 6.818 standard deviation quantifies the dispersion around the mean, providing a statistical foundation for anomaly detection thresholds. Furthermore, understanding the distributional characteristics enables practitioners to establish confidence intervals for performance predictions and design adaptive control mechanisms that account for observed variability. When latency distributions exhibit skewness or multimodality, such patterns may signal underlying system heterogeneity, environmental conditions affecting performance, or potential resource contention scenarios that warrant deeper investigation. These insights facilitate proactive optimization strategies and inform deployment decisions across diverse operational environments.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/System MetricFps Avg.png}
+\caption{System Metric: Fps Avg}
+\label{fig:fps_avg}
+\end{figure}
+
+\textbf{\ref{fig:fps_avg}} System Metric: Fps Avg. This distribution illustrates fps avg across 45 observations, with a mean of 11.434, median 10.947, and standard deviation 1.432. The central 90\% interval spans 10.419 to 14.425, signalling a 4.006 width of typical variability. The modest difference between mean and median (0.487 fps) suggests a relatively consistent frame rate distribution with slight positive skew.
+
+The spread and tail behaviour supports triage decisions: narrow, symmetric shapes indicate stable production readiness, whereas broader intervals such as the observed 4.006 range suggest targeted data audits, calibration adjustments, or hardware profiling before release. The 1.432 standard deviation provides a quantitative measure of frame rate stability, enabling practitioners to establish performance baselines and identify anomalies within expected operational ranges.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/System MetricLatency P95 Ms.png}
+\caption{System Metric: P95 Ms}
+\label{fig:fps_Ms}
+\end{figure}
+
+
+\textbf{\ref{fig:fps_Ms}} System Metric: Latency P95 Ms. This distribution illustrates latency p95 ms across 45 observations, with a mean of 140.023, median 141.224, and standard deviation 5.549. The central 90\% interval spans 135.140 to 146.429, signalling a 11.289 width of typical variability. The proximity of mean and median (difference of 1.201 ms) indicates a well-centered distribution with minimal skew, suggesting consistent worst-case latency behaviour.
+
+Examining the spread and tail behaviour supports triage decisions: narrow, symmetric shapes indicate stable production readiness, whereas broader intervals such as the observed 11.289 range suggest targeted data audits, calibration adjustments, or hardware profiling before release. The 5.549 standard deviation quantifies the predictability of 95th percentile latencies, enabling practitioners to establish service level agreements and ensure performance guarantees remain within acceptable thresholds. The relatively tight clustering around the central tendency indicates robust worst-case performance, critical for time-sensitive applications where tail latencies directly impact user experience. Monitoring deviations from this established baseline allows early detection of performance degradation and supports proactive intervention strategies before system instability escalates.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/System MetricFps Min.png}
+\caption{System Metric: Fps Min}
+\label{fig:fps_Min}
+\end{figure}
+
+\textbf{\ref{fig:fps_Min}} System Metric: Fps Min. This distribution illustrates fps min across 45 observations, with a mean of 0.111, median 0.117, and standard deviation 0.011. The central 90\% interval spans 0.100 to 0.118, signalling a 0.018 width of typical variability. The small difference between mean and median (0.006 fps) demonstrates a tightly clustered distribution with minimal asymmetry, indicating highly consistent minimum frame rate behaviour across observations.
+
+Examining the spread and tail behaviour supports triage decisions: narrow, symmetric shapes indicate stable production readiness, whereas broader intervals such as the observed 0.018 range suggest targeted data audits, calibration adjustments, or hardware profiling before release. The exceptionally low standard deviation of 0.011 reflects remarkable stability in minimum frame rates, suggesting robust performance floor characteristics even under adverse conditions. This consistency is particularly valuable for applications requiring guaranteed minimum throughput, as it provides confidence that worst-case rendering scenarios remain predictable and controlled. However, the absolute magnitude of minimum fps warrants careful assessment relative to application requirements, as even stable low values may necessitate optimization efforts to improve baseline frame delivery and eliminate frame delivery gaps that could degrade visual continuity.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/System MetricFps Max.png}
+\caption{System Metric: Fps Max}
+\label{fig:fps_Max}
+\end{figure}
+
+\textbf{\ref{fig:fps_Max}} System Metric: Fps Max. This distribution illustrates fps max across 45 observations, with a mean of 13.235, median 11.918, and standard deviation 3.008. The central 90\% interval spans 11.285 to 19.378, signalling a 8.093 width of typical variability. The notable difference between mean and median (1.317 fps) indicates positive skew in the distribution, suggesting occasional performance spikes that elevate the mean above the typical observed maximum frame rate.
+
+This behaviour supports triage decisions: narrow, symmetric shapes indicate stable production readiness, whereas broader intervals such as the observed 8.093 range suggest targeted data audits, calibration adjustments, or hardware profiling before release. The 3.008 standard deviation represents substantial variability in peak frame rates, indicating inconsistent headroom beyond nominal performance levels. This dispersion reflects environmental sensitivity and transient performance fluctuations that merit investigation. The positive skew and elevated standard deviation suggest asymmetric resource availability or competing system demands that occasionally allow accelerated rendering. Understanding these maximum frame rate patterns is critical for identifying performance ceiling limitations and detecting system bottlenecks that prevent sustained high-throughput operation. Practitioners should investigate the conditions triggering performance peaks to distinguish between genuine optimization opportunities and measurement artifacts, enabling targeted resource allocation strategies that stabilize peak performance and reduce variability in rendering efficiency.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth]{figures/System MetricFps Avg.png}
+\caption{System Metric: Fps Average by Run}
+\label{fig:fps_Run}
+\end{figure}
+
+
+\textbf{\ref{fig:fps_Run}} System FPS Average by Run. This distribution illustrates fps avg across 45 observations, with a mean of 11.434, median 10.947, and standard deviation 1.432. The central 90\% interval spans 10.419 to 14.425, signalling a 4.006 width of typical variability. The modest mean-median offset (0.487 fps) reflects slight positive skew, indicating occasional high-performing runs that elevate the aggregate mean.
+
+This metric captures run-to-run consistency, revealing how frame rate performance varies across independent execution cycles. The 1.432 standard deviation demonstrates acceptable stability for a system traversing diverse operational scenarios. Practitioners should focus on identifying systematic drivers of the observed variance: whether variability stems from external system load, application state dependencies, or stochastic rendering behaviour. Runs falling outside the 90\% interval warrant targeted analysis to distinguish anomalies from legitimate performance variance, informing calibration decisions and validation protocols.
+
+
+
+\section{YOLO Summary Table}
+
+
+\subsection{YOLO Model Performance}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{12pt}
+\caption{YOLO Evaluation Metrics}
+\label{tab:yolo_metrics}
+\begin{tabular}{c c c}
+\toprule
+\textbf{Section} & \textbf{Metric} & \textbf{Mean} \\
+\midrule
+0 & accuracy & 0.891805\\
+1 & precision & 0.999126 \\
+2 & recall & 0.886646 \\
+3 & f1\_score & 0.933155 \\
+4 & map & 0.886422 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{\ref{tab:yolo_metrics}} YOLO Summary Metrics. This table consolidates the recommended indicators for the yolo stack, presenting the arithmetic mean across 45 runs. The observed means were accuracy: 0.892; precision: 0.999; recall: 0.887; f1\textunderscore score: 0.933; map: 0.886, with values ranging from map (0.886) to precision (0.999).
+
+The metric distribution reveals a critical asymmetry: precision (0.999) substantially outpaces recall (0.887), indicating the detector exhibits high specificity at the cost of sensitivity. This 0.112 disparity suggests the model prioritizes false negative mitigation over false positive reduction, a characteristic pattern in object detection systems tuned toward conservative detection thresholds. The f1\textunderscore score (0.933) reflects the harmonic balance but masks the underlying precision-recall trade-off. This imbalance warrants examination of detection confidence thresholds and non-maximum suppression parameters to assess whether tighter constraints inadvertently suppress valid detections. Practitioners should determine whether this precision bias aligns with deployment requirements: applications demanding exhaustive object enumeration may benefit from threshold relaxation, while scenarios with strict false positive budgets validate the current tuning strategy.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/YOLO Detection MetricAccuracy.png}
+\caption{YOLO Detection Metric: Accuracy}
+\label{fig:YOLO_accuracy}
+\end{figure}
+\textbf{\ref{fig:YOLO_accuracy}} YOLO Detection Metric: Accuracy. This distribution illustrates accuracy across 45 observations, with a mean of 0.892, median 0.970, and standard deviation 0.132. The central 90\% interval spans 0.646 to 1.000, with a 0.354 width showing notable variation. The gap between mean (0.892) and median (0.970) reveals that some runs perform much worse than others—with occasional runs dropping as low as 0.646.
+
+This pattern suggests the detector fails consistently on certain types of data. Some runs achieve near-perfect accuracy while others show significant drops, indicating the system struggles with specific conditions. Rather than random variation, this points to particular failure cases: challenging object sizes, partial objects that are cut off, unusual viewing angles, or inconsistent lighting and data preparation. Practitioners should group runs by their accuracy levels to find what these low-performing runs have in common, then check if specific input types, settings, or environmental conditions are causing the failures. Fixing these specific problems is more effective than general parameter adjustment, since the pattern shows targeted fixes will improve reliability.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/YOLO Detection MetricPrecision.png}
+\caption{YOLO Detection Metric: Precision}
+\label{fig:YOLO_Precision}
+\end{figure}
+
+\textbf{\ref{fig:YOLO_Precision}} YOLO Detection Metric: Precision. This distribution illustrates precision across 45 observations, with a mean of 0.999, median 1.000, and standard deviation 0.005. The central 90\% interval spans 1.000 to 1.000, signalling a 0.000 width of typical variability. The near-perfect clustering at or extremely close to 1.000 indicates virtually zero false positives across all runs—the detector exhibits exceptional specificity.
+
+However, this ceiling effect warrants skepticism rather than celebration. Precision achieving 1.000 across the central 90\% interval suggests detection confidence thresholds may be excessively conservative, eliminating borderline detections to guarantee zero false alarms. While this produces immaculate precision metrics, it often correlates with suppressed sensitivity and reduced recall, as evidenced by the earlier 0.887 recall value in the aggregate metrics. This precision-at-the-cost-of-completeness strategy may be appropriate for false-positive-intolerant applications, but practitioners should verify whether the threshold tuning deliberately targets this precision-dominated regime or represents an unintended side effect of model architecture or training data imbalance. Re-evaluating the detection threshold spectrum to quantify the precision-recall trade-off curve will clarify whether current performance represents optimal configuration or unnecessary over-specification of specificity.
+
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/YOLO Detection MetricRecall.png}
+\caption{YOLO Detection Metric: Recall}
+\label{fig:YOLO_Recall}
+\end{figure}
+
+\textbf{\ref{fig:YOLO_Recall}} YOLO Detection Metric: Recall. This distribution illustrates recall across 45 observations, with a mean of 0.887, median 0.970, and standard deviation 0.139. The central 90\% interval spans 0.646 to 1.000, signalling a 0.354 width of typical variability. The difference between mean (0.887) and median (0.970) shows that many runs perform well, but some drop significantly to 0.646, revealing inconsistent detection coverage.
+
+Recall measures how many actual objects the detector finds, so this variability means some runs miss more objects than others. When combined with the high precision (0.999), this gap indicates the detector is selective about which objects it reports catching most of them reliably in good cases, but missing more in difficult cases. The 0.139 standard deviation reflects real performance differences across runs rather than minor fluctuation. Identifying what makes low-recall runs fail is important: certain object types, image backgrounds, or scene compositions may consistently escape detection. Practitioners should examine the runs achieving 0.646 recall alongside those reaching 1.000 to identify patterns in missed detections, determining whether the issue stems from specific object characteristics, training data gaps, or detection algorithm limitations. This analysis directly impacts deployment decisions, since applications requiring exhaustive object enumeration cannot tolerate the observed detection gaps.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/YOLO Detection MetricF1score.png}
+\caption{YOLO Detection Metric: F1 Score}
+\label{fig:YOLO_F1 Score}
+\end{figure}
+
+\textbf{\ref{fig:YOLO_F1 Score}} YOLO Detection Metric: F1 Score. This distribution illustrates f1 score across 45 observations, with a mean of 0.933, median 0.985, and standard deviation 0.086. The central 90\% interval spans 0.785 to 1.000, signalling a 0.215 width of typical variability.
+Examining the spread and tail behaviour supports triage decisions: narrow, symmetric shapes indicate stable production readiness, whereas broader intervals such as the observed 0.215 range suggest targeted data audits, calibration adjustments, or hardware profiling before release.
+
+High F1 scores indicate that the system maintains a healthy balance between detecting all exercises while minimizing false alarms, essential for reliable form coaching. Variability in F1 scores across runs may reveal underlying issues with either precision or recall dominance, indicating whether the system tends toward missed detections or false positives. By monitoring F1 distributions, practitioners can ensure balanced detection performance and make informed decisions about threshold adjustments or retraining strategies to improve overall system robustness.
+
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/YOLO Detection MetricMap.png}
+\caption{YOLO Detection Metric: Map}
+\label{fig:YOLO_Map}
+\end{figure}
+
+\textbf{\ref{fig:YOLO_Map}} YOLO Detection Metric: Map. This distribution illustrates the variability of map across recorded sessions, highlighting whether the metric is tightly clustered or prone to volatility. Mean Average Precision (mAP) aggregates detection performance across all classes and confidence thresholds, providing a comprehensive single-number summary of overall model quality. The inclusion of a kernel density estimate facilitates quick identification of modal behaviour and potential secondary peaks that may correspond to configuration shifts or variations in session characteristics.
+
+This distribution illustrates map across 45 observations, with a mean of 0.886, median 0.970, and standard deviation 0.139. The central 90\% interval spans 0.646 to 1.000, signalling a 0.354 width of typical variability.
+Examining the spread and tail behaviour supports triage decisions: narrow, symmetric shapes indicate stable production readiness, whereas broader intervals such as the observed 0.354 range suggest targeted data audits, calibration adjustments, or hardware profiling before release.
+
+
+
+\section{Mediapipe Summary Table}
+
+
+\subsection{MediaPipe Performance Metrics}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{10pt}
+\caption{MediaPipe Evaluation Metrics}
+\label{tab:mediapipe_metrics}
+\begin{tabular}{c p{3.5cm} c}
+\toprule
+\textbf{Section} & \textbf{Metric} & \textbf{Mean} \\
+\midrule
+0 & pck & 0.912073 \\
+1 & landmark\textunderscore error & 0.113615 \\
+2 & average\textunderscore visibility & 0.886385 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{\ref{tab:mediapipe_metrics}} Mediapipe Summary Metrics. This table consolidates the recommended indicators for the mediapipe stack, presenting the arithmetic mean across all evaluated sessions. The observed means were pck: 0.912; landmark\textunderscore error: 0.114; average\textunderscore visibility: 0.886, with values ranging from landmark\textunderscore error (0.114) to pck (0.912).
+
+By reviewing the joint behaviour of these metrics, practitioners can prioritise follow-up experiments. The 0.798 span between the lowest and highest means provides an empirical bound on how much the subsystem fluctuates in the current dataset, signalling when additional calibration or data collection is warranted.
+
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Pose MetricPck.png}
+\caption{Pose Metric: Pck }
+\label{fig:Pose_Pck}
+\end{figure}
+
+\textbf{\ref{fig:Pose_Pck}} Pose Metric: Pck. This distribution illustrates pck across 45 observations, with a mean of 0.912, median 0.912, and standard deviation 0.061. The central 90\% interval spans 0.814 to 0.995, signalling a 0.181 width of typical variability. 
+
+This illustrates the variability of pck across recorded sessions, highlighting whether the metric is tightly clustered or prone to volatility. Percentage of Correct Keypoints (PCK) measures the proportion of detected joint landmarks that fall within an acceptable spatial distance of ground truth annotations, reflecting the accuracy of pose estimation. The inclusion of a kernel density estimate facilitates quick identification of modal behaviour and potential secondary peaks that may correspond to configuration shifts, environmental variations, or differences in participant body positioning across sessions.
+
+Examining the spread and tail behaviour supports critical triage decisions: narrow, symmetric shapes indicate stable and accurate pose tracking, reflecting production readiness and reliability in form assessment. Conversely, skewed or heavy-tailed outcomes suggest inconsistent landmark detection and the need for targeted data audits to identify root causes, calibration adjustments to improve joint localization accuracy, or comprehensive hardware profiling before advancing to release.
+
+High PCK values ensure that pose-based form rules receive reliable input, enabling accurate exercise feedback and coaching guidance. Variability in PCK across runs may indicate sensitivity to lighting conditions, camera angles, or participant attire, warranting investigation and potential model recalibration or augmentation strategies.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Pose MetricLandmark Error.png}
+\caption{Pose Metric: Landmark Error}
+\label{fig:Pose_Landmark Error}
+\end{figure}
+
+\textbf{\ref{fig:Pose_Landmark Error}} Pose Metric: Landmark Error. This distribution illustrates landmark error across 45 observations, with a mean of 0.114, median 0.112, and standard deviation 0.054. The central 90\% interval spans 0.024 to 0.197, signalling a 0.172 width of typical variability.
+Examining the spread and tail behaviour supports triage decisions: narrow, symmetric shapes indicate stable production readiness, whereas broader intervals such as the observed 0.172 range suggest targeted data audits, calibration adjustments, or hardware profiling before release. Low and consistent landmark error is critical for reliable form assessment, as accurate joint localization directly impacts the validity of exercise feedback and coaching recommendations.
+
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Pose MetricAverage Visibility.png}
+\caption{Pose Metric: Average Visibility}
+\label{fig:Pose_Average Visibility}
+\end{figure}
+
+\textbf{\ref{fig:Pose_Average Visibility}} Pose Metric: Average Visibility. This distribution illustrates average visibility across 45 observations, with a mean of 0.886, median 0.888, and standard deviation 0.054. The central 90\% interval spans 0.803 to 0.976, signalling a 0.172 width of typical variability.
+Examining the spread and tail behaviour supports triage decisions: narrow, symmetric shapes indicate stable production readiness, whereas broader intervals such as the observed 0.172 range suggest targeted data audits, calibration adjustments, or hardware profiling before release.
+
+High average visibility indicates that pose landmarks are reliably detected and well-localized, supporting confident form assessment and timely exercise feedback delivery. Low or variable visibility may indicate challenges with occlusions, lighting conditions, or camera positioning, requiring investigation and potential adjustment of detection thresholds or deployment constraints.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Pose PCK by Run.png}
+\caption{Pose PCK by Run}
+\label{fig:Pose_PCK by Run}
+\end{figure}
+
+\textbf{\ref{fig:Pose_PCK by Run}} Pose PCK by Run. This bar chart ranks individual sessions by Pck to expose operational variance across 45 trials. The leading run (squat2) recorded 1.000, while the lowest-performing run (pushup3) achieved 0.767. The cohort median stands at 0.912.
+
+The figure informs experiment scheduling: outliers at either extreme warrant closer inspection of hardware, participant behaviour, or logging artefacts. An interquartile spread of 0.100 quantifies the routine variability, guiding decisions on whether further smoothing or participant coaching is necessary before promotion.This bar chart ranks individual sessions by Pck to expose operational variance across trials, providing detailed visibility into pose estimation consistency. Ordering the runs from best to worst simplifies post-hoc diagnosis by immediately flagging configurations that consistently underperform relative to the cohort median, making it straightforward to identify problematic sessions.
+
+By tracking PCK performance across runs, practitioners can identify sessions with degraded pose accuracy and prioritize optimization efforts. Consistently low PCK values may indicate challenges with camera positioning, participant occlusions, or environmental conditions requiring mitigation. This visibility enables data-driven decisions about deployment constraints, threshold adjustments, or additional data collection necessary for maintaining acceptable pose estimation standards.
+
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Comparative Detection and Pose Performance.png}
+\caption{Comparative Detection and Pose Performance}
+\label{fig:Pose_Comparative Detection and Pose Performance}
+\end{figure}
+
+\textbf{\ref{fig:Pose_Comparative Detection and Pose Performance}} Comparative Detection and Pose Performance. This bar chart juxtaposes the mean YOLO detection accuracy (0.892) against the Mediapipe pose PCK (0.912), clarifying whether perception and pose subsystems are improving in tandem. Aligning both pillars within a common vertical scale enables direct benchmarking of detection confidence versus pose fidelity.
+Such comparison assists decision-makers when budgeting annotation or development cycles: divergences signal where investment will yield the largest holistic gain. The observed -0.020 gap provides a quantitative target for harmonising detector and pose estimator upgrades.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Latency vs. Detection Accuracy by Run.png}
+\caption{Latency vs. Detection Accuracy by Run}
+\label{fig:Pose_Latency vs. Detection Accuracy by Run}
+\end{figure}
+
+\textbf{\ref{fig:Pose_Latency vs. Detection Accuracy by Run}} Latency vs. Detection Accuracy by Run. The scatter plot maps detection accuracy against average latency for 45 runs, with marker size encoding mean FPS and colour denoting session category. Pearson's r between accuracy and latency is -0.067, indicating a negative association.
+
+By identifying dominated configurations runs that are both slower and less accurate teams can prune ineffective experiments early. The fastest run recorded 73.2 ms latency at accuracy 0.971, whereas the most accurate run reached 1.000 with latency 82.8 ms, framing the feasible trade-off envelope.
+
+This visualization supports strategic decision-making by revealing performance trade-offs across the experimental space. Practitioners can use the scatter plot to assess whether accuracy improvements justify increased latency, or conversely, whether latency reductions are achievable without unacceptable accuracy loss. Understanding these relationships guides deployment choices and prioritization of optimization efforts.
+
+\begin{figure}[H]  
+\centering
+\includegraphics[width=0.95\textwidth, height=10cm]{figures/Mean Metrics by Session Category.png}
+\caption{Mean Metrics by Session Category}
+\label{fig:Pose_Mean Metrics by Session Category}
+\end{figure}
+
+\textbf{\ref{fig:Pose_Mean Metrics by Session Category}} Mean Metrics by Session Category. The heatmap summarises category-level means for detection accuracy, pose PCK, and system throughput. Squat achieved the highest mean detection accuracy at 0.949, while Pullup trailed at 0.739. System throughput peaked for Squat sessions (11.91 FPS) and dipped for All (11.19 FPS).
+This view helps academic evaluators and product leads quickly pinpoint modalities that underperform simultaneously such as low accuracy and FPS thereby directing data augmentation or hardware investment to the categories with the highest leverage. The 0.210 accuracy spread underscores room for targeted improvement.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%=======================================================%
+%%%%% Do not delete this part %%%%%%
+\clearpage
+
+\printbibliography[heading=subbibintoc, title={\centering Notes}]
+\end{refsection}
